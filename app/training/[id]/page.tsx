@@ -85,13 +85,13 @@ export default async function TrainingScenarioPage({
           <div className="flex gap-3">
             <Link
               href={`/training/${scenario.id}`}
-              className="rounded-full border border-black/10 px-4 py-1.5 text-sm font-medium dark:border-white/10"
+              className="rounded-md border border-black/10 bg-white px-4 py-1.5 text-sm font-medium transition-colors hover:border-black/25 dark:bg-zinc-900 dark:hover:border-white/25 dark:border-white/10"
             >
               Try again
             </Link>
             <Link
               href="/training"
-              className="rounded-full bg-foreground px-4 py-1.5 text-sm font-medium text-background"
+              className="rounded-md bg-foreground px-4 py-1.5 text-sm font-semibold text-background transition-colors hover:bg-zinc-700 dark:hover:bg-zinc-300"
             >
               Next call
             </Link>

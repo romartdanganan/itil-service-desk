@@ -14,7 +14,7 @@ import { generateIncomingTickets } from "@/src/actions/generate-tickets";
 // language on purpose; no ITSM jargon without explaining it right here.
 function RoleExplainer({ children }: { children: React.ReactNode }) {
   return (
-    <p className="rounded-lg border border-blue-100 bg-blue-50 p-3 text-sm text-blue-900 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-300">
+    <p className="rounded-r-md border-l-[3px] border-blue-800 bg-blue-50 px-4 py-3 text-sm leading-relaxed text-blue-900 dark:border-blue-400 dark:bg-blue-950/60 dark:text-blue-100">
       {children}
     </p>
   );
@@ -29,9 +29,13 @@ function GenerateTicketsButton() {
     <form action={generateIncomingTickets}>
       <button
         type="submit"
-        className="rounded-full border border-black/10 px-4 py-1.5 text-sm font-medium dark:border-white/10"
+        className="inline-flex items-center gap-2 rounded-md border border-dashed border-black/25 px-4 py-2 text-sm font-semibold text-black transition-colors hover:border-solid hover:bg-white dark:border-white/25 dark:text-zinc-50 dark:hover:bg-zinc-900"
       >
-        🔄 Simulate new tickets arriving
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9" />
+          <path d="M13.5 2.5v3h-3" />
+        </svg>
+        Simulate new tickets arriving
       </button>
     </form>
   );
@@ -88,7 +92,7 @@ export default async function Home() {
     return (
       <div className="flex flex-col flex-1 items-center bg-zinc-50 font-sans dark:bg-black">
         <main className="flex w-full max-w-3xl flex-col gap-6 py-16 px-6">
-          <PageHeader title="ITIL Service Desk" subtitle={`Tickets you've reported, ${activeUser.name}.`} />
+          <PageHeader title="My tickets" subtitle={`Everything you've reported to IT, ${activeUser.name}.`} />
           <RoleExplainer>
             You&apos;re a <strong>customer</strong> in this simulation — think of
             yourself as any employee at a company reporting a tech problem
@@ -135,7 +139,7 @@ export default async function Home() {
     return (
       <div className="flex flex-col flex-1 items-center bg-zinc-50 font-sans dark:bg-black">
         <main className="flex w-full max-w-3xl flex-col gap-6 py-16 px-6">
-          <PageHeader title="ITIL Service Desk" subtitle="Full visibility across every support tier." />
+          <PageHeader title="Desk overview" subtitle="Every ticket across every support tier, most urgent first." />
           <RoleExplainer>
             You&apos;re the <strong>manager</strong> — you can see every ticket
             across every tier (agents only see their own). Use this to
@@ -148,7 +152,7 @@ export default async function Home() {
           </RoleExplainer>
           <GenerateTicketsButton />
           <IncidentGroup
-            title="⚠ SLA at risk"
+            title="SLA at risk"
             emptyMessage="Nothing breached or close to breaching its SLA right now."
             incidents={slaAtRisk}
           />
@@ -198,8 +202,8 @@ export default async function Home() {
     <div className="flex flex-col flex-1 items-center bg-zinc-50 font-sans dark:bg-black">
       <main className="flex w-full max-w-3xl flex-col gap-8 py-16 px-6">
         <PageHeader
-          title="ITIL Service Desk"
-          subtitle={`Working as ${ROLE_LABELS[activeUser.role]} — ${activeUser.name}.`}
+          title="My queue"
+          subtitle={`${activeUser.name}, ${ROLE_LABELS[activeUser.role]}.`}
         />
         <RoleExplainer>
           You&apos;re an IT support agent — this is your actual workload.{" "}

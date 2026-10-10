@@ -30,7 +30,7 @@ export default async function NewIncidentPage() {
         <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
           Logging as {activeUser.name}.
         </p>
-        <p className="mt-2 rounded-lg border border-blue-100 bg-blue-50 p-3 text-sm text-blue-900 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-300">
+        <p className="mt-2 rounded-r-md border-l-[3px] border-blue-800 bg-blue-50 px-4 py-3 text-sm leading-relaxed text-blue-900 dark:border-blue-400 dark:bg-blue-950/60 dark:text-blue-100">
           This is the <strong>customer&apos;s side</strong> of the story —
           filling this out is you reporting a real problem to IT, the same
           way any employee would. You don&apos;t pick a priority yourself
@@ -154,7 +154,7 @@ export default async function NewIncidentPage() {
 
         <button
           type="submit"
-          className="rounded-full bg-foreground px-5 py-2 text-sm font-medium text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc]"
+          className="rounded-md bg-foreground px-5 py-2 text-sm font-semibold text-background transition-colors hover:bg-zinc-700 dark:hover:bg-zinc-300"
         >
           Log Incident
         </button>

@@ -59,7 +59,7 @@ export function WrittenResponseStep({
           />
           <SubmitButton
             pendingText="Getting feedback..."
-            className="self-start rounded-full border border-black/10 px-5 py-2 text-sm font-medium transition-colors hover:border-black/20 hover:bg-zinc-50 disabled:cursor-wait disabled:opacity-70 dark:border-white/10 dark:hover:border-white/20 dark:hover:bg-zinc-800"
+            className="self-start rounded-md border border-black/10 bg-white px-5 py-2 text-sm font-medium transition-colors hover:border-black/25 dark:bg-zinc-900 dark:hover:border-white/25 transition-colors hover:border-black/20 hover:bg-zinc-50 disabled:cursor-wait disabled:opacity-70 dark:border-white/10 dark:hover:border-white/20 dark:hover:bg-zinc-800"
           >
             Get feedback
           </SubmitButton>

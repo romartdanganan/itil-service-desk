@@ -81,7 +81,7 @@ export default async function ProblemsPage({
           subtitle="Investigate root causes behind incidents, agent and manager only."
         />
 
-        <p className="rounded-lg border border-blue-100 bg-blue-50 p-3 text-sm text-blue-900 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-300">
+        <p className="rounded-r-md border-l-[3px] border-blue-800 bg-blue-50 px-4 py-3 text-sm leading-relaxed text-blue-900 dark:border-blue-400 dark:bg-blue-950/60 dark:text-blue-100">
           A <strong>Problem</strong> investigates why something keeps
           happening, not just fixes it once. Flag a recurring or serious
           incident as a new problem from its own page (or link it here if
@@ -138,14 +138,14 @@ export default async function ProblemsPage({
           </select>
           <button
             type="submit"
-            className="rounded-full bg-foreground px-4 py-1.5 text-sm font-medium text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc]"
+            className="rounded-md bg-foreground px-4 py-1.5 text-sm font-semibold text-background transition-colors hover:bg-zinc-700 dark:hover:bg-zinc-300"
           >
             Search
           </button>
           {(q || statusFilter || priorityFilter || categoryFilter) && (
             <a
               href="/problems"
-              className="rounded-full border border-black/10 px-4 py-1.5 text-sm font-medium dark:border-white/10"
+              className="rounded-md border border-black/10 bg-white px-4 py-1.5 text-sm font-medium transition-colors hover:border-black/25 dark:bg-zinc-900 dark:hover:border-white/25 dark:border-white/10"
             >
               Clear
             </a>

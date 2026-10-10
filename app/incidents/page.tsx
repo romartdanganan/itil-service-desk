@@ -144,14 +144,14 @@ export default async function SearchIncidentsPage({
           </select>
           <button
             type="submit"
-            className="rounded-full bg-foreground px-4 py-1.5 text-sm font-medium text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc]"
+            className="rounded-md bg-foreground px-4 py-1.5 text-sm font-semibold text-background transition-colors hover:bg-zinc-700 dark:hover:bg-zinc-300"
           >
             Search
           </button>
           {(q || statusFilter || priorityFilter || categoryFilter) && (
             <a
               href="/incidents"
-              className="rounded-full border border-black/10 px-4 py-1.5 text-sm font-medium dark:border-white/10"
+              className="rounded-md border border-black/10 bg-white px-4 py-1.5 text-sm font-medium transition-colors hover:border-black/25 dark:bg-zinc-900 dark:hover:border-white/25 dark:border-white/10"
             >
               Clear
             </a>

@@ -156,7 +156,7 @@ export default async function ReportsPage() {
           </p>
         </div>
 
-        <p className="rounded-lg border border-blue-100 bg-blue-50 p-3 text-sm text-blue-900 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-300">
+        <p className="rounded-r-md border-l-[3px] border-blue-800 bg-blue-50 px-4 py-3 text-sm leading-relaxed text-blue-900 dark:border-blue-400 dark:bg-blue-950/60 dark:text-blue-100">
           This is the part of the manager role that isn&apos;t hands-on
           ticket work: watching SLA compliance, spotting where the
           backlog is piling up, and reporting on how the team is doing

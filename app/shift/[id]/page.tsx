@@ -74,7 +74,7 @@ export default async function ShiftPage({
             />
             <Link
               href={`/shift/${shift.id}`}
-              className="self-start rounded-full bg-foreground px-4 py-1.5 text-sm font-medium text-background"
+              className="self-start rounded-md bg-foreground px-4 py-1.5 text-sm font-semibold text-background transition-colors hover:bg-zinc-700 dark:hover:bg-zinc-300"
             >
               {isLastCall ? "View shift summary" : "Next call"}
             </Link>
@@ -166,14 +166,14 @@ export default async function ShiftPage({
           <form action={startShift}>
             <button
               type="submit"
-              className="rounded-full bg-foreground px-4 py-1.5 text-sm font-medium text-background"
+              className="rounded-md bg-foreground px-4 py-1.5 text-sm font-semibold text-background transition-colors hover:bg-zinc-700 dark:hover:bg-zinc-300"
             >
               Start another shift
             </button>
           </form>
           <Link
             href="/training"
-            className="rounded-full border border-black/10 px-4 py-1.5 text-sm font-medium dark:border-white/10"
+            className="rounded-md border border-black/10 bg-white px-4 py-1.5 text-sm font-medium transition-colors hover:border-black/25 dark:bg-zinc-900 dark:hover:border-white/25 dark:border-white/10"
           >
             Back to training
           </Link>

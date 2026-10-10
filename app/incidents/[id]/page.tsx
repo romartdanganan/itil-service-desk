@@ -314,14 +314,14 @@ export default async function IncidentDetailPage({
                         </option>
                       ))}
                     </select>
-                    <button className="rounded-full border border-black/10 px-4 py-1.5 text-xs font-medium dark:border-white/10">
+                    <button className="rounded-md border border-black/10 bg-white px-4 py-1.5 text-xs font-medium transition-colors hover:border-black/25 dark:bg-zinc-900 dark:hover:border-white/25 dark:border-white/10">
                       Link
                     </button>
                   </form>
                 )}
                 <Link
                   href={`/problems/new?fromIncidentId=${incident.id}`}
-                  className="self-start rounded-full border border-black/10 px-4 py-1.5 text-xs font-medium dark:border-white/10"
+                  className="self-start rounded-md border border-black/10 bg-white px-4 py-1.5 text-xs font-medium transition-colors hover:border-black/25 dark:bg-zinc-900 dark:hover:border-white/25 dark:border-white/10"
                 >
                   Flag as new problem
                 </Link>
@@ -380,14 +380,14 @@ export default async function IncidentDetailPage({
                         </option>
                       ))}
                     </select>
-                    <button className="rounded-full border border-black/10 px-4 py-1.5 text-xs font-medium dark:border-white/10">
+                    <button className="rounded-md border border-black/10 bg-white px-4 py-1.5 text-xs font-medium transition-colors hover:border-black/25 dark:bg-zinc-900 dark:hover:border-white/25 dark:border-white/10">
                       Link
                     </button>
                   </form>
                 )}
                 <Link
                   href="/knowledge-base"
-                  className="self-start rounded-full border border-black/10 px-4 py-1.5 text-xs font-medium dark:border-white/10"
+                  className="self-start rounded-md border border-black/10 bg-white px-4 py-1.5 text-xs font-medium transition-colors hover:border-black/25 dark:bg-zinc-900 dark:hover:border-white/25 dark:border-white/10"
                 >
                   Browse the knowledge base
                 </Link>
@@ -411,7 +411,7 @@ export default async function IncidentDetailPage({
                   {incident.assigneeId !== activeUser.id && (
                     <form action={takeIncident}>
                       <input type="hidden" name="incidentId" value={incident.id} />
-                      <button className="rounded-full bg-foreground px-4 py-1.5 text-xs font-medium text-background">
+                      <button className="rounded-md bg-foreground px-4 py-1.5 text-xs font-semibold text-background transition-colors hover:bg-zinc-700 dark:hover:bg-zinc-300">
                         Take ticket
                       </button>
                     </form>
@@ -421,7 +421,7 @@ export default async function IncidentDetailPage({
                     <form action={setIncidentHold}>
                       <input type="hidden" name="incidentId" value={incident.id} />
                       <input type="hidden" name="hold" value="true" />
-                      <button className="rounded-full border border-black/10 px-4 py-1.5 text-xs font-medium dark:border-white/10">
+                      <button className="rounded-md border border-black/10 bg-white px-4 py-1.5 text-xs font-medium transition-colors hover:border-black/25 dark:bg-zinc-900 dark:hover:border-white/25 dark:border-white/10">
                         Put on hold
                       </button>
                     </form>
@@ -430,7 +430,7 @@ export default async function IncidentDetailPage({
                     <form action={setIncidentHold}>
                       <input type="hidden" name="incidentId" value={incident.id} />
                       <input type="hidden" name="hold" value="false" />
-                      <button className="rounded-full border border-black/10 px-4 py-1.5 text-xs font-medium dark:border-white/10">
+                      <button className="rounded-md border border-black/10 bg-white px-4 py-1.5 text-xs font-medium transition-colors hover:border-black/25 dark:bg-zinc-900 dark:hover:border-white/25 dark:border-white/10">
                         Resume work
                       </button>
                     </form>
@@ -451,7 +451,7 @@ export default async function IncidentDetailPage({
                         placeholder="Reason for escalating…"
                         className="flex-1 rounded border border-black/10 bg-white px-3 py-1.5 text-xs dark:border-white/10 dark:bg-zinc-900"
                       />
-                      <button className="rounded-full border border-black/10 px-4 py-1.5 text-xs font-medium dark:border-white/10">
+                      <button className="rounded-md border border-black/10 bg-white px-4 py-1.5 text-xs font-medium transition-colors hover:border-black/25 dark:bg-zinc-900 dark:hover:border-white/25 dark:border-white/10">
                         Escalate
                       </button>
                     </div>
@@ -468,7 +468,7 @@ export default async function IncidentDetailPage({
                     placeholder="What fixed it?"
                     className="rounded border border-black/10 bg-white px-3 py-1.5 text-xs dark:border-white/10 dark:bg-zinc-900"
                   />
-                  <button className="self-start rounded-full bg-foreground px-4 py-1.5 text-xs font-medium text-background">
+                  <button className="self-start rounded-md bg-foreground px-4 py-1.5 text-xs font-semibold text-background transition-colors hover:bg-zinc-700 dark:hover:bg-zinc-300">
                     Mark resolved
                   </button>
                 </form>
@@ -495,7 +495,7 @@ export default async function IncidentDetailPage({
                       </option>
                     ))}
                   </select>
-                  <button className="rounded-full border border-black/10 px-4 py-1.5 text-xs font-medium dark:border-white/10">
+                  <button className="rounded-md border border-black/10 bg-white px-4 py-1.5 text-xs font-medium transition-colors hover:border-black/25 dark:bg-zinc-900 dark:hover:border-white/25 dark:border-white/10">
                     Assign
                   </button>
                 </form>
@@ -513,7 +513,7 @@ export default async function IncidentDetailPage({
                 </p>
                 <form action={closeIncident} className="mt-3">
                   <input type="hidden" name="incidentId" value={incident.id} />
-                  <button className="rounded-full bg-foreground px-4 py-1.5 text-xs font-medium text-background">
+                  <button className="rounded-md bg-foreground px-4 py-1.5 text-xs font-semibold text-background transition-colors hover:bg-zinc-700 dark:hover:bg-zinc-300">
                     Close ticket
                   </button>
                 </form>
@@ -531,7 +531,7 @@ export default async function IncidentDetailPage({
                   placeholder="Add an update or question…"
                   className="rounded border border-black/10 bg-white px-3 py-1.5 text-xs dark:border-white/10 dark:bg-zinc-900"
                 />
-                <button className="self-start rounded-full border border-black/10 px-4 py-1.5 text-xs font-medium dark:border-white/10">
+                <button className="self-start rounded-md border border-black/10 bg-white px-4 py-1.5 text-xs font-medium transition-colors hover:border-black/25 dark:bg-zinc-900 dark:hover:border-white/25 dark:border-white/10">
                   Post comment
                 </button>
               </form>

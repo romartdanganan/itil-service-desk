@@ -251,7 +251,7 @@ export default async function ChangeDetailPage({
                   placeholder="Approval notes (optional)"
                   className="rounded border border-black/10 bg-white px-3 py-1.5 text-xs dark:border-white/10 dark:bg-zinc-900"
                 />
-                <button className="self-start rounded-full bg-foreground px-4 py-1.5 text-xs font-medium text-background">
+                <button className="self-start rounded-md bg-foreground px-4 py-1.5 text-xs font-semibold text-background transition-colors hover:bg-zinc-700 dark:hover:bg-zinc-300">
                   Approve
                 </button>
               </form>
@@ -264,7 +264,7 @@ export default async function ChangeDetailPage({
                   placeholder="Reason for rejecting"
                   className="rounded border border-black/10 bg-white px-3 py-1.5 text-xs dark:border-white/10 dark:bg-zinc-900"
                 />
-                <button className="self-start rounded-full border border-black/10 px-4 py-1.5 text-xs font-medium dark:border-white/10">
+                <button className="self-start rounded-md border border-black/10 bg-white px-4 py-1.5 text-xs font-medium transition-colors hover:border-black/25 dark:bg-zinc-900 dark:hover:border-white/25 dark:border-white/10">
                   Reject
                 </button>
               </form>
@@ -289,7 +289,7 @@ export default async function ChangeDetailPage({
                   placeholder="Approval notes (optional)"
                   className="rounded border border-black/10 bg-white px-3 py-1.5 text-xs dark:border-white/10 dark:bg-zinc-900"
                 />
-                <button className="self-start rounded-full bg-foreground px-4 py-1.5 text-xs font-medium text-background">
+                <button className="self-start rounded-md bg-foreground px-4 py-1.5 text-xs font-semibold text-background transition-colors hover:bg-zinc-700 dark:hover:bg-zinc-300">
                   Approve retroactively
                 </button>
               </form>
@@ -310,7 +310,7 @@ export default async function ChangeDetailPage({
               )}
               <form action={startChange} className="mt-3">
                 <input type="hidden" name="changeId" value={change.id} />
-                <button className="rounded-full bg-foreground px-4 py-1.5 text-xs font-medium text-background">
+                <button className="rounded-md bg-foreground px-4 py-1.5 text-xs font-semibold text-background transition-colors hover:bg-zinc-700 dark:hover:bg-zinc-300">
                   Start change
                 </button>
               </form>
@@ -339,7 +339,7 @@ export default async function ChangeDetailPage({
                 />
                 <button
                   disabled={needsRetroactiveApproval}
-                  className="self-start rounded-full bg-foreground px-4 py-1.5 text-xs font-medium text-background disabled:opacity-50"
+                  className="self-start rounded-md bg-foreground px-4 py-1.5 text-xs font-semibold text-background transition-colors hover:bg-zinc-700 dark:hover:bg-zinc-300 disabled:opacity-50"
                 >
                   Mark completed
                 </button>
@@ -355,7 +355,7 @@ export default async function ChangeDetailPage({
                 />
                 <button
                   disabled={needsRetroactiveApproval}
-                  className="self-start rounded-full border border-red-200 px-4 py-1.5 text-xs font-medium text-red-800 disabled:opacity-50 dark:border-red-900 dark:text-red-300"
+                  className="self-start rounded-md border border-red-200 bg-white px-4 py-1.5 text-xs font-medium transition-colors hover:border-black/25 dark:bg-zinc-900 dark:hover:border-white/25 text-red-800 disabled:opacity-50 dark:border-red-900 dark:text-red-300"
                 >
                   Mark failed, rolled back
                 </button>
@@ -374,7 +374,7 @@ export default async function ChangeDetailPage({
               </p>
               <form action={closeChange} className="mt-3">
                 <input type="hidden" name="changeId" value={change.id} />
-                <button className="rounded-full bg-foreground px-4 py-1.5 text-xs font-medium text-background">
+                <button className="rounded-md bg-foreground px-4 py-1.5 text-xs font-semibold text-background transition-colors hover:bg-zinc-700 dark:hover:bg-zinc-300">
                   Close change
                 </button>
               </form>
@@ -392,7 +392,7 @@ export default async function ChangeDetailPage({
                 placeholder="Add an update or question..."
                 className="rounded border border-black/10 bg-white px-3 py-1.5 text-xs dark:border-white/10 dark:bg-zinc-900"
               />
-              <button className="self-start rounded-full border border-black/10 px-4 py-1.5 text-xs font-medium dark:border-white/10">
+              <button className="self-start rounded-md border border-black/10 bg-white px-4 py-1.5 text-xs font-medium transition-colors hover:border-black/25 dark:bg-zinc-900 dark:hover:border-white/25 dark:border-white/10">
                 Post comment
               </button>
             </form>

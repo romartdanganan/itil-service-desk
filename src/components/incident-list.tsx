@@ -1,4 +1,12 @@
-import Link from "next/link";
+import {
+  Flag,
+  ListPageHeader,
+  TicketCard,
+  TicketGroup,
+  humanizeStatus,
+  priorityTone,
+  splitPriorityLabel,
+} from "@/src/components/ticket";
 import { PRIORITY_LABELS, getSlaRisk } from "@/src/types/itil";
 import type { Incident, User } from "@/app/generated/prisma/client";
 
@@ -23,36 +31,27 @@ export function isAtRisk(incident: Incident): boolean {
 }
 
 export function IncidentListItem({ incident }: { incident: IncidentRow }) {
+  const [code, level] = splitPriorityLabel(PRIORITY_LABELS[incident.priority]);
   return (
-    <li>
-      <Link
-        href={`/incidents/${incident.id}`}
-        className="block rounded-lg border border-black/10 bg-white p-4 transition-colors hover:border-black/20 dark:border-white/10 dark:bg-zinc-900 dark:hover:border-white/20"
-      >
-        <div className="flex items-center justify-between text-xs font-medium text-zinc-500">
-          <span>{incident.ticketNumber}</span>
-          <div className="flex gap-2">
-            {isOverdue(incident) && (
-              <span className="rounded-full bg-red-100 px-2 py-0.5 text-red-800 dark:bg-red-950 dark:text-red-300">
-                SLA overdue
-              </span>
-            )}
-            {isAtRisk(incident) && (
-              <span className="rounded-full bg-amber-100 px-2 py-0.5 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
-                At risk
-              </span>
-            )}
-            <span>{PRIORITY_LABELS[incident.priority]}</span>
-          </div>
-        </div>
-        <p className="mt-1 font-medium text-black dark:text-zinc-50">{incident.title}</p>
-        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-          Status: {incident.status.replace("_", " ")} · Reported by{" "}
-          {incident.requester.name} · Assigned to{" "}
-          {incident.assignee?.name ?? "Unassigned"}
-        </p>
-      </Link>
-    </li>
+    <TicketCard
+      href={`/incidents/${incident.id}`}
+      number={incident.ticketNumber}
+      tone={priorityTone(incident.priority)}
+      code={code}
+      codeLabel={level}
+      title={incident.title}
+      flags={
+        <>
+          {isOverdue(incident) && <Flag tone="red">SLA overdue</Flag>}
+          {isAtRisk(incident) && <Flag tone="amber">At risk</Flag>}
+        </>
+      }
+      details={[
+        ["Status", humanizeStatus(incident.status)],
+        ["Reported by", incident.requester.name],
+        ["Assigned to", incident.assignee?.name ?? "Unassigned"],
+      ]}
+    />
   );
 }
 
@@ -66,36 +65,21 @@ export function IncidentGroup({
   incidents: IncidentRow[];
 }) {
   return (
-    <section className="flex flex-col gap-3">
-      <h2 className="text-sm font-semibold text-black dark:text-zinc-50">
-        {title} ({incidents.length})
-      </h2>
-      {incidents.length === 0 ? (
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">{emptyMessage}</p>
-      ) : (
-        <ul className="flex flex-col gap-3">
-          {incidents.map((incident) => (
-            <IncidentListItem key={incident.id} incident={incident} />
-          ))}
-        </ul>
-      )}
-    </section>
+    <TicketGroup title={title} count={incidents.length} emptyMessage={emptyMessage}>
+      {incidents.map((incident) => (
+        <IncidentListItem key={incident.id} incident={incident} />
+      ))}
+    </TicketGroup>
   );
 }
 
 export function PageHeader({ title, subtitle }: { title: string; subtitle: string }) {
   return (
-    <div className="flex items-center justify-between">
-      <div>
-        <h1 className="text-2xl font-semibold text-black dark:text-zinc-50">{title}</h1>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">{subtitle}</p>
-      </div>
-      <Link
-        href="/incidents/new"
-        className="rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc]"
-      >
-        Log New Incident
-      </Link>
-    </div>
+    <ListPageHeader
+      title={title}
+      subtitle={subtitle}
+      actionHref="/incidents/new"
+      actionLabel="Log new incident"
+    />
   );
 }
