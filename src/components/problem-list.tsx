@@ -1,4 +1,12 @@
-import Link from "next/link";
+import {
+  Flag,
+  ListPageHeader,
+  TicketCard,
+  TicketGroup,
+  humanizeStatus,
+  priorityTone,
+  splitPriorityLabel,
+} from "@/src/components/ticket";
 import { PRIORITY_LABELS } from "@/src/types/itil";
 import type { Problem, User } from "@/app/generated/prisma/client";
 
@@ -19,30 +27,23 @@ export function isOpenProblemStatus(status: Problem["status"]): boolean {
 }
 
 export function ProblemListItem({ problem }: { problem: ProblemRow }) {
+  const [code, level] = splitPriorityLabel(PRIORITY_LABELS[problem.priority]);
+  const linked = problem._count.incidents;
   return (
-    <li>
-      <Link
-        href={`/problems/${problem.id}`}
-        className="block rounded-lg border border-black/10 bg-white p-4 transition-colors hover:border-black/20 dark:border-white/10 dark:bg-zinc-900 dark:hover:border-white/20"
-      >
-        <div className="flex items-center justify-between text-xs font-medium text-zinc-500">
-          <span>{problem.problemNumber}</span>
-          <div className="flex gap-2">
-            {problem.status === "KNOWN_ERROR" && (
-              <span className="rounded-full bg-amber-100 px-2 py-0.5 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
-                Known error
-              </span>
-            )}
-            <span>{PRIORITY_LABELS[problem.priority]}</span>
-          </div>
-        </div>
-        <p className="mt-1 font-medium text-black dark:text-zinc-50">{problem.title}</p>
-        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-          Status: {problem.status.replace("_", " ")}, owner: {problem.owner?.name ?? "Unowned"},{" "}
-          {problem._count.incidents} linked incident{problem._count.incidents === 1 ? "" : "s"}
-        </p>
-      </Link>
-    </li>
+    <TicketCard
+      href={`/problems/${problem.id}`}
+      number={problem.problemNumber}
+      tone={priorityTone(problem.priority)}
+      code={code}
+      codeLabel={level}
+      title={problem.title}
+      flags={problem.status === "KNOWN_ERROR" && <Flag tone="amber">Known error</Flag>}
+      details={[
+        ["Status", humanizeStatus(problem.status)],
+        ["Owner", problem.owner?.name ?? "Unowned"],
+        ["Linked", `${linked} incident${linked === 1 ? "" : "s"}`],
+      ]}
+    />
   );
 }
 
@@ -56,36 +57,16 @@ export function ProblemGroup({
   problems: ProblemRow[];
 }) {
   return (
-    <section className="flex flex-col gap-3">
-      <h2 className="text-sm font-semibold text-black dark:text-zinc-50">
-        {title} ({problems.length})
-      </h2>
-      {problems.length === 0 ? (
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">{emptyMessage}</p>
-      ) : (
-        <ul className="flex flex-col gap-3">
-          {problems.map((problem) => (
-            <ProblemListItem key={problem.id} problem={problem} />
-          ))}
-        </ul>
-      )}
-    </section>
+    <TicketGroup title={title} count={problems.length} emptyMessage={emptyMessage}>
+      {problems.map((problem) => (
+        <ProblemListItem key={problem.id} problem={problem} />
+      ))}
+    </TicketGroup>
   );
 }
 
 export function ProblemPageHeader({ title, subtitle }: { title: string; subtitle: string }) {
   return (
-    <div className="flex items-center justify-between">
-      <div>
-        <h1 className="text-2xl font-semibold text-black dark:text-zinc-50">{title}</h1>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">{subtitle}</p>
-      </div>
-      <Link
-        href="/problems/new"
-        className="rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc]"
-      >
-        Log New Problem
-      </Link>
-    </div>
+    <ListPageHeader title={title} subtitle={subtitle} actionHref="/problems/new" actionLabel="Log new problem" />
   );
 }

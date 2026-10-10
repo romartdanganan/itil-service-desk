@@ -1,3 +1,4 @@
+import { ChannelIcon } from "@/src/components/channel-icon";
 import { CATEGORY_LABELS } from "@/src/types/itil";
 import { TRAINING_DIFFICULTY_LABELS, TRAINING_CHANNEL_LABELS } from "@/src/data/training-scenarios";
 import type { IncidentCategory, TrainingDifficulty, TrainingChannel } from "@/app/generated/prisma/enums";
@@ -34,19 +35,19 @@ function ChannelTranscript({ scenario }: { scenario: ScenarioForCall }) {
   if (scenario.channel === "EMAIL") {
     return (
       <div className="flex flex-col gap-2 rounded-lg border border-black/10 bg-white p-4 dark:border-white/10 dark:bg-zinc-900">
-        <p className="text-xs font-medium text-zinc-500">
-          {"✉️"} New email
+        <p className="flex items-center gap-1.5 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+          <ChannelIcon channel="EMAIL" size={15} /> New email
         </p>
         {scenario.channelSubject && (
           <p className="text-sm font-semibold text-black dark:text-zinc-50">
             Subject: {scenario.channelSubject}
           </p>
         )}
-        <p className="whitespace-pre-wrap rounded-lg bg-zinc-100 p-3 text-sm text-black dark:bg-zinc-800 dark:text-zinc-50">
+        <p className="whitespace-pre-wrap rounded-lg rounded-tl-sm bg-zinc-100 px-3.5 py-3 text-[0.95rem] leading-relaxed text-black dark:bg-zinc-800 dark:text-zinc-50">
           {scenario.callerOpening}
         </p>
         <p className="text-xs text-zinc-500">Their reply, after you asked a clarifying question:</p>
-        <p className="whitespace-pre-wrap rounded-lg bg-zinc-100 p-3 text-sm text-black dark:bg-zinc-800 dark:text-zinc-50">
+        <p className="whitespace-pre-wrap rounded-lg rounded-tl-sm bg-zinc-100 px-3.5 py-3 text-[0.95rem] leading-relaxed text-black dark:bg-zinc-800 dark:text-zinc-50">
           {scenario.callerFollowUp}
         </p>
       </div>
@@ -56,14 +57,14 @@ function ChannelTranscript({ scenario }: { scenario: ScenarioForCall }) {
   if (scenario.channel === "CHAT") {
     return (
       <div className="flex flex-col gap-2 rounded-lg border border-black/10 bg-white p-4 dark:border-white/10 dark:bg-zinc-900">
-        <p className="text-xs font-medium text-zinc-500">
-          {"\u{1F4AC}"} {scenario.channelSubject ?? "New chat message"}
+        <p className="flex items-center gap-1.5 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+          <ChannelIcon channel="CHAT" size={15} /> {scenario.channelSubject ?? "New chat message"}
         </p>
-        <p className="rounded-lg bg-zinc-100 p-3 text-sm text-black dark:bg-zinc-800 dark:text-zinc-50">
+        <p className="rounded-lg rounded-tl-sm bg-zinc-100 px-3.5 py-3 text-[0.95rem] leading-relaxed text-black dark:bg-zinc-800 dark:text-zinc-50">
           {scenario.callerOpening}
         </p>
         <p className="text-xs text-zinc-500">After you ask a clarifying question:</p>
-        <p className="rounded-lg bg-zinc-100 p-3 text-sm text-black dark:bg-zinc-800 dark:text-zinc-50">
+        <p className="rounded-lg rounded-tl-sm bg-zinc-100 px-3.5 py-3 text-[0.95rem] leading-relaxed text-black dark:bg-zinc-800 dark:text-zinc-50">
           {scenario.callerFollowUp}
         </p>
       </div>
@@ -73,12 +74,14 @@ function ChannelTranscript({ scenario }: { scenario: ScenarioForCall }) {
   // PHONE, the original transcript treatment.
   return (
     <div className="flex flex-col gap-3 rounded-lg border border-black/10 bg-white p-4 dark:border-white/10 dark:bg-zinc-900">
-      <p className="text-xs font-medium text-zinc-500">📞 Incoming call</p>
-      <p className="rounded-lg bg-zinc-100 p-3 text-sm text-black dark:bg-zinc-800 dark:text-zinc-50">
+      <p className="flex items-center gap-1.5 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+        <ChannelIcon channel="PHONE" size={15} /> Incoming call
+      </p>
+      <p className="rounded-lg rounded-tl-sm bg-zinc-100 px-3.5 py-3 text-[0.95rem] leading-relaxed text-black dark:bg-zinc-800 dark:text-zinc-50">
         &ldquo;{scenario.callerOpening}&rdquo;
       </p>
-      <p className="text-xs text-zinc-500">— you ask a clarifying question —</p>
-      <p className="rounded-lg bg-zinc-100 p-3 text-sm text-black dark:bg-zinc-800 dark:text-zinc-50">
+      <p className="pl-3 text-xs italic text-zinc-500 dark:text-zinc-400">You ask a clarifying question.</p>
+      <p className="rounded-lg rounded-tl-sm bg-zinc-100 px-3.5 py-3 text-[0.95rem] leading-relaxed text-black dark:bg-zinc-800 dark:text-zinc-50">
         &ldquo;{scenario.callerFollowUp}&rdquo;
       </p>
     </div>
@@ -113,7 +116,7 @@ export function TrainingCall({
         {metaBadge && <span>{metaBadge}</span>}
       </div>
 
-      <h1 className="text-xl font-semibold text-black dark:text-zinc-50">{scenario.title}</h1>
+      <h1 className="text-2xl text-black sm:text-3xl dark:text-zinc-50">{scenario.title}</h1>
 
       {/* The incoming report, styled to match its channel (phone
           transcript, email, or chat thread) so it reads like the medium
@@ -128,21 +131,21 @@ export function TrainingCall({
           {Object.entries(hiddenFields).map(([name, value]) => (
             <input key={name} type="hidden" name={name} value={value} />
           ))}
-          <h2 className="text-sm font-semibold text-black dark:text-zinc-50">{scenario.question}</h2>
+          <h2 className="text-base font-bold text-black dark:text-zinc-50">{scenario.question}</h2>
           <div className="flex flex-col gap-2">
             {scenario.choices.map((choice) => (
               <label
                 key={choice.id}
-                className="flex cursor-pointer items-start gap-2 rounded-lg border border-black/10 bg-white p-3 text-sm hover:border-black/20 dark:border-white/10 dark:bg-zinc-900 dark:hover:border-white/20"
+                className="flex cursor-pointer items-start gap-3 rounded-lg border border-black/10 bg-white p-3.5 text-[0.95rem] transition-colors hover:border-black/30 has-[:checked]:border-black has-[:checked]:bg-blue-50 has-[:checked]:font-medium dark:border-white/10 dark:bg-zinc-900 dark:hover:border-white/30 dark:has-[:checked]:border-zinc-50 dark:has-[:checked]:bg-zinc-800"
               >
-                <input type="radio" name="choiceId" value={choice.id} required className="mt-1" />
+                <input type="radio" name="choiceId" value={choice.id} required className="mt-1 size-4 shrink-0" />
                 <span>{choice.text}</span>
               </label>
             ))}
           </div>
           <button
             type="submit"
-            className="self-start rounded-full bg-foreground px-5 py-2 text-sm font-medium text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc]"
+            className="self-start rounded-md bg-foreground px-5 py-2 text-sm font-semibold text-background transition-colors hover:bg-zinc-700 dark:hover:bg-zinc-300"
           >
             Answer
           </button>

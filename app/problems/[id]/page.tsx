@@ -200,7 +200,7 @@ export default async function ProblemDetailPage({
                 {problem.ownerId !== activeUser.id && (
                   <form action={takeProblem}>
                     <input type="hidden" name="problemId" value={problem.id} />
-                    <button className="rounded-full bg-foreground px-4 py-1.5 text-xs font-medium text-background">
+                    <button className="rounded-md bg-foreground px-4 py-1.5 text-xs font-semibold text-background transition-colors hover:bg-zinc-700 dark:hover:bg-zinc-300">
                       Take problem
                     </button>
                   </form>
@@ -220,7 +220,7 @@ export default async function ProblemDetailPage({
                   placeholder="What can agents do right now to work around this, before a permanent fix exists?"
                   className="rounded border border-black/10 bg-white px-3 py-1.5 text-xs dark:border-white/10 dark:bg-zinc-900"
                 />
-                <button className="self-start rounded-full border border-black/10 px-4 py-1.5 text-xs font-medium dark:border-white/10">
+                <button className="self-start rounded-md border border-black/10 bg-white px-4 py-1.5 text-xs font-medium transition-colors hover:border-black/25 dark:bg-zinc-900 dark:hover:border-white/25 dark:border-white/10">
                   Save workaround
                 </button>
               </form>
@@ -237,7 +237,7 @@ export default async function ProblemDetailPage({
                   placeholder="What was the root cause, and what fixed it for good?"
                   className="rounded border border-black/10 bg-white px-3 py-1.5 text-xs dark:border-white/10 dark:bg-zinc-900"
                 />
-                <button className="self-start rounded-full bg-foreground px-4 py-1.5 text-xs font-medium text-background">
+                <button className="self-start rounded-md bg-foreground px-4 py-1.5 text-xs font-semibold text-background transition-colors hover:bg-zinc-700 dark:hover:bg-zinc-300">
                   Mark resolved
                 </button>
               </form>
@@ -264,7 +264,7 @@ export default async function ProblemDetailPage({
                     </option>
                   ))}
                 </select>
-                <button className="rounded-full border border-black/10 px-4 py-1.5 text-xs font-medium dark:border-white/10">
+                <button className="rounded-md border border-black/10 bg-white px-4 py-1.5 text-xs font-medium transition-colors hover:border-black/25 dark:bg-zinc-900 dark:hover:border-white/25 dark:border-white/10">
                   Assign
                 </button>
               </form>
@@ -282,7 +282,7 @@ export default async function ProblemDetailPage({
               </p>
               <form action={closeProblem} className="mt-3">
                 <input type="hidden" name="problemId" value={problem.id} />
-                <button className="rounded-full bg-foreground px-4 py-1.5 text-xs font-medium text-background">
+                <button className="rounded-md bg-foreground px-4 py-1.5 text-xs font-semibold text-background transition-colors hover:bg-zinc-700 dark:hover:bg-zinc-300">
                   Close problem
                 </button>
               </form>
@@ -300,7 +300,7 @@ export default async function ProblemDetailPage({
                 placeholder="Add an update or question..."
                 className="rounded border border-black/10 bg-white px-3 py-1.5 text-xs dark:border-white/10 dark:bg-zinc-900"
               />
-              <button className="self-start rounded-full border border-black/10 px-4 py-1.5 text-xs font-medium dark:border-white/10">
+              <button className="self-start rounded-md border border-black/10 bg-white px-4 py-1.5 text-xs font-medium transition-colors hover:border-black/25 dark:bg-zinc-900 dark:hover:border-white/25 dark:border-white/10">
                 Post comment
               </button>
             </form>
@@ -331,7 +331,7 @@ export default async function ProblemDetailPage({
             </h2>
             <Link
               href={`/changes/new?fromProblemId=${problem.id}`}
-              className="rounded-full border border-black/10 px-3 py-1 text-xs font-medium dark:border-white/10"
+              className="rounded-md border border-black/10 bg-white px-3 py-1 text-xs font-medium transition-colors hover:border-black/25 dark:bg-zinc-900 dark:hover:border-white/25 dark:border-white/10"
             >
               Raise a change
             </Link>
@@ -358,7 +358,7 @@ export default async function ProblemDetailPage({
             {(problem.workaround || problem.rootCause) && (
               <Link
                 href={`/knowledge-base/new?fromProblemId=${problem.id}`}
-                className="rounded-full border border-black/10 px-3 py-1 text-xs font-medium dark:border-white/10"
+                className="rounded-md border border-black/10 bg-white px-3 py-1 text-xs font-medium transition-colors hover:border-black/25 dark:bg-zinc-900 dark:hover:border-white/25 dark:border-white/10"
               >
                 Write up an article
               </Link>

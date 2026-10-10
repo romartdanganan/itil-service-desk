@@ -135,7 +135,7 @@ export default async function KnowledgeArticleDetailPage({
               {article.status !== "PUBLISHED" && (
                 <form action={publishArticle}>
                   <input type="hidden" name="articleId" value={article.id} />
-                  <button className="rounded-full bg-foreground px-4 py-1.5 text-xs font-medium text-background">
+                  <button className="rounded-md bg-foreground px-4 py-1.5 text-xs font-semibold text-background transition-colors hover:bg-zinc-700 dark:hover:bg-zinc-300">
                     {article.status === "RETIRED" ? "Re-publish" : "Publish"}
                   </button>
                 </form>
@@ -143,7 +143,7 @@ export default async function KnowledgeArticleDetailPage({
               {article.status === "PUBLISHED" && (
                 <form action={retireArticle}>
                   <input type="hidden" name="articleId" value={article.id} />
-                  <button className="rounded-full border border-black/10 px-4 py-1.5 text-xs font-medium dark:border-white/10">
+                  <button className="rounded-md border border-black/10 bg-white px-4 py-1.5 text-xs font-medium transition-colors hover:border-black/25 dark:bg-zinc-900 dark:hover:border-white/25 dark:border-white/10">
                     Retire
                   </button>
                 </form>
@@ -212,7 +212,7 @@ export default async function KnowledgeArticleDetailPage({
                   className="rounded border border-black/10 bg-white px-3 py-1.5 text-sm dark:border-white/10 dark:bg-zinc-900"
                 />
               </div>
-              <button className="self-start rounded-full border border-black/10 px-4 py-1.5 text-xs font-medium dark:border-white/10">
+              <button className="self-start rounded-md border border-black/10 bg-white px-4 py-1.5 text-xs font-medium transition-colors hover:border-black/25 dark:bg-zinc-900 dark:hover:border-white/25 dark:border-white/10">
                 Save changes
               </button>
             </form>

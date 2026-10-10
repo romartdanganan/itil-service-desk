@@ -194,7 +194,7 @@ export default async function ServiceRequestDetailPage({
                   placeholder="Approval notes (optional)"
                   className="rounded border border-black/10 bg-white px-3 py-1.5 text-xs dark:border-white/10 dark:bg-zinc-900"
                 />
-                <button className="self-start rounded-full bg-foreground px-4 py-1.5 text-xs font-medium text-background">
+                <button className="self-start rounded-md bg-foreground px-4 py-1.5 text-xs font-semibold text-background transition-colors hover:bg-zinc-700 dark:hover:bg-zinc-300">
                   Approve
                 </button>
               </form>
@@ -207,7 +207,7 @@ export default async function ServiceRequestDetailPage({
                   placeholder="Reason for rejecting"
                   className="rounded border border-black/10 bg-white px-3 py-1.5 text-xs dark:border-white/10 dark:bg-zinc-900"
                 />
-                <button className="self-start rounded-full border border-black/10 px-4 py-1.5 text-xs font-medium dark:border-white/10">
+                <button className="self-start rounded-md border border-black/10 bg-white px-4 py-1.5 text-xs font-medium transition-colors hover:border-black/25 dark:bg-zinc-900 dark:hover:border-white/25 dark:border-white/10">
                   Reject
                 </button>
               </form>
@@ -220,7 +220,7 @@ export default async function ServiceRequestDetailPage({
               {canTake && (
                 <form action={takeServiceRequest} className="mt-3">
                   <input type="hidden" name="requestId" value={serviceRequest.id} />
-                  <button className="rounded-full bg-foreground px-4 py-1.5 text-xs font-medium text-background">
+                  <button className="rounded-md bg-foreground px-4 py-1.5 text-xs font-semibold text-background transition-colors hover:bg-zinc-700 dark:hover:bg-zinc-300">
                     Take request
                   </button>
                 </form>
@@ -236,7 +236,7 @@ export default async function ServiceRequestDetailPage({
                     placeholder="What did you do to fulfill this?"
                     className="rounded border border-black/10 bg-white px-3 py-1.5 text-xs dark:border-white/10 dark:bg-zinc-900"
                   />
-                  <button className="self-start rounded-full bg-foreground px-4 py-1.5 text-xs font-medium text-background">
+                  <button className="self-start rounded-md bg-foreground px-4 py-1.5 text-xs font-semibold text-background transition-colors hover:bg-zinc-700 dark:hover:bg-zinc-300">
                     Mark fulfilled
                   </button>
                 </form>
@@ -266,7 +266,7 @@ export default async function ServiceRequestDetailPage({
                       </option>
                     ))}
                   </select>
-                  <button className="rounded-full border border-black/10 px-4 py-1.5 text-xs font-medium dark:border-white/10">
+                  <button className="rounded-md border border-black/10 bg-white px-4 py-1.5 text-xs font-medium transition-colors hover:border-black/25 dark:bg-zinc-900 dark:hover:border-white/25 dark:border-white/10">
                     Assign
                   </button>
                 </form>
@@ -281,7 +281,7 @@ export default async function ServiceRequestDetailPage({
               </p>
               <form action={closeServiceRequest} className="mt-3">
                 <input type="hidden" name="requestId" value={serviceRequest.id} />
-                <button className="rounded-full bg-foreground px-4 py-1.5 text-xs font-medium text-background">
+                <button className="rounded-md bg-foreground px-4 py-1.5 text-xs font-semibold text-background transition-colors hover:bg-zinc-700 dark:hover:bg-zinc-300">
                   Close request
                 </button>
               </form>
@@ -294,7 +294,7 @@ export default async function ServiceRequestDetailPage({
               <p className="mt-1 text-xs text-zinc-500">Changed your mind, or no longer needed.</p>
               <form action={cancelServiceRequest} className="mt-3">
                 <input type="hidden" name="requestId" value={serviceRequest.id} />
-                <button className="rounded-full border border-black/10 px-4 py-1.5 text-xs font-medium dark:border-white/10">
+                <button className="rounded-md border border-black/10 bg-white px-4 py-1.5 text-xs font-medium transition-colors hover:border-black/25 dark:bg-zinc-900 dark:hover:border-white/25 dark:border-white/10">
                   Cancel request
                 </button>
               </form>
@@ -312,7 +312,7 @@ export default async function ServiceRequestDetailPage({
                 placeholder="Add an update or question…"
                 className="rounded border border-black/10 bg-white px-3 py-1.5 text-xs dark:border-white/10 dark:bg-zinc-900"
               />
-              <button className="self-start rounded-full border border-black/10 px-4 py-1.5 text-xs font-medium dark:border-white/10">
+              <button className="self-start rounded-md border border-black/10 bg-white px-4 py-1.5 text-xs font-medium transition-colors hover:border-black/25 dark:bg-zinc-900 dark:hover:border-white/25 dark:border-white/10">
                 Post comment
               </button>
             </form>

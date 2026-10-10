@@ -1,26 +1,271 @@
 @import "tailwindcss";
 
+/*
+ * Visual identity: carbonless "triplicate" IT job forms.
+ *
+ * Text and primary buttons are navy ballpoint ink, the page is cool
+ * form paper, and every ticket in a list is drawn as a torn-off stub
+ * tinted in the carbon-copy colour of its priority (pink, goldenrod,
+ * canary, blue). See src/components/ticket.tsx for the stub itself.
+ *
+ * Rather than rewriting every page's Tailwind classes, the zinc scale
+ * and `black` are re-pointed below at an ink-tinted slate, so every
+ * existing `text-zinc-500`, `bg-zinc-50`, `border-black/10` etc. in the
+ * app picks up the new palette automatically, light and dark.
+ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f4f6f9;
+  --foreground: #121b33;
+  --page: #f4f6f9; /* must match the page background, the stub notches use it */
+  --card: #ffffff;
+  --rule: rgb(18 27 51 / 0.12);
+  --rule-strong: rgb(18 27 51 / 0.28);
+  --link: #2f5bd3;
+
+  /* Carbon-copy tints, one per priority, plus a green copy for knowledge */
+  --p1-tint: #fcdde4;
+  --p1-ink: #b4234a;
+  --p2-tint: #fbe5c8;
+  --p2-ink: #a85a07;
+  --p3-tint: #f9f0bd;
+  --p3-ink: #806800;
+  --p4-tint: #dfe7f6;
+  --p4-ink: #3d5c99;
+  --kb-tint: #dcefe2;
+  --kb-ink: #2c6b45;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #121b33;
+    --foreground: #e6eaf2;
+    --page: #121b33;
+    --card: #1c2742;
+    --rule: rgb(230 234 242 / 0.12);
+    --rule-strong: rgb(230 234 242 / 0.3);
+    --link: #8fb0ff;
+
+    --p1-tint: #4a1f33;
+    --p1-ink: #ffa3b9;
+    --p2-tint: #47321c;
+    --p2-ink: #ffc27a;
+    --p3-tint: #413c1d;
+    --p3-ink: #f2dc6b;
+    --p4-tint: #25365c;
+    --p4-ink: #a9c1f2;
+    --kb-tint: #1f3d33;
+    --kb-ink: #8fd9ad;
+  }
+}
+
+@theme {
+  /* Ink-tinted slate in place of Tailwind's neutral zinc */
+  --color-zinc-50: #f4f6f9;
+  --color-zinc-100: #e8ecf3;
+  --color-zinc-200: #d5dbe6;
+  --color-zinc-300: #b6c0d1;
+  --color-zinc-400: #8b97ad;
+  --color-zinc-500: #626f88;
+  --color-zinc-600: #4a5670;
+  --color-zinc-700: #354059;
+  --color-zinc-800: #26324f;
+  --color-zinc-900: #1c2742;
+  --color-zinc-950: #0e1528;
+  --color-black: #121b33;
+
+  /* Form blue for links, info notes and focus */
+  --color-blue-50: #eef3fe;
+  --color-blue-100: #dbe5fc;
+  --color-blue-300: #8fb0ff;
+  --color-blue-400: #6f95f0;
+  --color-blue-800: #2348ad;
+  --color-blue-900: #1c3780;
+  --color-blue-950: #14224a;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01";
+}
+
+/* Headings read like a printed form header: wide and heavy. */
+h1 {
+  font-stretch: 125%;
+  font-weight: 760;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+h2,
+h3 {
+  font-stretch: 112%;
+  letter-spacing: -0.005em;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+/* Visible keyboard focus everywhere, in form blue. */
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: var(--foreground);
+}
+
+/* ---------- Ticket stub (src/components/ticket.tsx) ---------- */
+
+.ticket {
+  --tint: var(--p4-tint);
+  --ink: var(--p4-ink);
+  position: relative;
+  display: grid;
+  grid-template-columns: 6.75rem 1fr;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  color: inherit;
+  transition: border-color 120ms ease, transform 120ms ease;
+}
+.ticket:hover {
+  border-color: var(--rule-strong);
+}
+.ticket:active {
+  transform: translateY(1px);
+}
+.ticket[data-tone="p1"] { --tint: var(--p1-tint); --ink: var(--p1-ink); }
+.ticket[data-tone="p2"] { --tint: var(--p2-tint); --ink: var(--p2-ink); }
+.ticket[data-tone="p3"] { --tint: var(--p3-tint); --ink: var(--p3-ink); }
+.ticket[data-tone="p4"] { --tint: var(--p4-tint); --ink: var(--p4-ink); }
+.ticket[data-tone="kb"] { --tint: var(--kb-tint); --ink: var(--kb-ink); }
+
+.ticket-stub {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.85rem 0.9rem 0.85rem 1rem;
+  background: var(--tint);
+  color: var(--ink);
+  border-radius: 9px 0 0 9px;
+  border-right: 2px dashed color-mix(in srgb, var(--ink) 45%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The two half-moon notches where the stub tears off. */
+.ticket-stub::before,
+.ticket-stub::after {
+  content: "";
+  position: absolute;
+  right: -8px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--page);
+  border: 1px solid var(--rule);
+}
+.ticket-stub::before {
+  top: -8px;
+  clip-path: inset(50% 0 0 0);
+}
+.ticket-stub::after {
+  bottom: -8px;
+  clip-path: inset(0 0 50% 0);
+}
+.ticket:hover .ticket-stub::before,
+.ticket:hover .ticket-stub::after {
+  border-color: var(--rule-strong);
+}
+
+.ticket-number {
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-stretch: 80%;
+  letter-spacing: 0.02em;
+  opacity: 0.85;
+}
+.ticket-code {
+  font-size: 1.65rem;
+  font-weight: 820;
+  font-stretch: 125%;
+  line-height: 1;
+  margin-top: 0.35rem;
+}
+.ticket-code[data-long] {
+  font-size: 0.95rem;
+  font-weight: 720;
+  font-stretch: 90%;
+  line-height: 1.15;
+}
+.ticket-code-label {
+  font-size: 0.78rem;
+  font-weight: 550;
+  font-stretch: 85%;
+}
+
+.ticket-body {
+  min-width: 0;
+  padding: 0.85rem 1rem 0.9rem 1.15rem;
+}
+
+@media (max-width: 480px) {
+  .ticket {
+    grid-template-columns: 5.25rem 1fr;
+  }
+  .ticket-code {
+    font-size: 1.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticket,
+  .ticket:active {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ---------- Form fields ---------- */
+
+/* Unlayered, so these sit on top of each field's Tailwind classes: one
+   consistent field style everywhere without touching every form. */
+input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]),
+textarea,
+select {
+  border-color: rgb(18 27 51 / 0.2);
+  border-radius: 6px;
+}
+@media (prefers-color-scheme: dark) {
+  input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]),
+  textarea,
+  select {
+    border-color: rgb(230 234 242 / 0.2);
+  }
+}
+input:not([type="radio"]):not([type="checkbox"]):focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  border-color: var(--link);
+  outline: 3px solid color-mix(in srgb, var(--link) 25%, transparent);
+  outline-offset: 0;
+}
+
+/* Role picker on the login page: short stubs with no ticket number. */
+.ticket-compact .ticket-code {
+  font-size: 1.3rem;
+  font-stretch: 112%;
 }
