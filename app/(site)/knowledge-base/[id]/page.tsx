@@ -134,7 +134,7 @@ export default async function KnowledgeArticleDetailPage({
             <div className="mt-3 flex flex-wrap gap-2">
               {article.status !== "PUBLISHED" && (
                 <form action={publishArticle}>
-                  <input type="hidden" name="articleId" value={article.id} />
+                  <input type="hidden" name="articleId" aria-label="Article to link" value={article.id} />
                   <button className="rounded-md bg-foreground px-4 py-1.5 text-xs font-semibold text-background transition-colors hover:bg-zinc-700 dark:hover:bg-zinc-300">
                     {article.status === "RETIRED" ? "Re-publish" : "Publish"}
                   </button>
@@ -142,7 +142,7 @@ export default async function KnowledgeArticleDetailPage({
               )}
               {article.status === "PUBLISHED" && (
                 <form action={retireArticle}>
-                  <input type="hidden" name="articleId" value={article.id} />
+                  <input type="hidden" name="articleId" aria-label="Article to link" value={article.id} />
                   <button className="rounded-md border border-black/10 bg-white px-4 py-1.5 text-xs font-medium transition-colors hover:border-black/25 dark:bg-zinc-900 dark:hover:border-white/25 dark:border-white/10">
                     Retire
                   </button>
@@ -154,7 +154,7 @@ export default async function KnowledgeArticleDetailPage({
           <div className="rounded-lg border border-black/10 bg-white p-4 dark:border-white/10 dark:bg-zinc-900">
             <h2 className="text-sm font-semibold text-black dark:text-zinc-50">Edit content</h2>
             <form action={updateArticleContent} className="mt-3 flex flex-col gap-3">
-              <input type="hidden" name="articleId" value={article.id} />
+              <input type="hidden" name="articleId" aria-label="Article to link" value={article.id} />
               <div className="flex flex-col gap-1">
                 <label htmlFor="title" className="text-xs font-medium text-zinc-500">
                   Title
