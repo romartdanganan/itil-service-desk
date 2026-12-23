@@ -24,12 +24,12 @@ const DEMO_ROLE_ORDER: Role[] = [
 
 // What each demo role's row shows on the role picker, and a one-line
 // "what you'll do" so a visitor knows which role to pick.
-const ROLE_STUB: Record<Role, { code: string; tone: string; does: string }> = {
-  [Role.CUSTOMER]: { code: "You", tone: "kb", does: "Report a problem and watch IT work on it." },
-  [Role.AGENT_L1]: { code: "L1", tone: "p3", does: "Take new tickets from the front-line queue." },
-  [Role.AGENT_L2]: { code: "L2", tone: "p2", does: "Pick up technical issues escalated from L1." },
-  [Role.AGENT_L3]: { code: "L3", tone: "p1", does: "Handle the hardest, specialist escalations." },
-  [Role.MANAGER]: { code: "Mgr", tone: "p4", does: "Watch SLAs, approve changes and read reports." },
+const ROLE_STUB: Record<Role, { code: string; does: string }> = {
+  [Role.CUSTOMER]: { code: "You", does: "Report a problem and watch IT work on it." },
+  [Role.AGENT_L1]: { code: "L1", does: "Take new tickets from the front-line queue." },
+  [Role.AGENT_L2]: { code: "L2", does: "Pick up technical issues escalated from L1." },
+  [Role.AGENT_L3]: { code: "L3", does: "Handle the hardest, specialist escalations." },
+  [Role.MANAGER]: { code: "Mgr", does: "Watch SLAs, approve changes and read reports." },
 };
 
 export default async function LoginPage() {
@@ -85,7 +85,6 @@ export default async function LoginPage() {
                       <button
                         type="submit"
                         className="ticket ticket-compact w-full cursor-pointer text-left"
-                        data-tone={role.tone}
                         style={{ gridTemplateColumns: "4.5rem 1fr" }}
                       >
                         <span className="ticket-stub justify-center">

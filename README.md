@@ -1,12 +1,36 @@
 # ITIL Service Desk Simulator
 
-**Live demo: [itil-service-desk.vercel.app](https://itil-service-desk.vercel.app/)** — sign in with one click via the "Quick demo sign-in" buttons on the login page to try it as a customer, an L1/L2/L3 agent, or a manager. (Every demo account uses the password `password123`, shown on the login page itself.)
+**Live demo: [itil-service-desk.vercel.app](https://itil-service-desk.vercel.app/)**. No sign-in needed: pick a practice call or a person, and start.
 
-A web-based IT Service Desk simulator that implements a real ITIL Incident Management workflow — ticket logging, priority calculation, SLA tracking, and L1/L2/L3 escalation — built as a portfolio project for IT/Service Management roles.
+Learn IT support by doing it. You sit down at an IT analyst's computer, the phone rings, and you work out what's wrong with tools that behave like the real ones, with a guide beside you that says what to do next and why.
 
-## Project Overview
+## The simulator
 
-This app simulates the day-to-day tool an IT service desk agent works in: logging incidents, prioritizing them by business impact and urgency, tracking them against SLA deadlines, and escalating them through support tiers until resolved. It's built with a real relational database and a typed data model, not mock/hardcoded data.
+The home page is a pretend work computer with nine tools:
+
+| Tool | Works like |
+| --- | --- |
+| Tickets | ServiceNow, Jira Service Management |
+| Phone and chat | Teams and a desk phone. Pick a question or type your own |
+| Directory | Active Directory, Microsoft Entra ID |
+| Monitoring | Azure Monitor, Datadog, PRTG |
+| Devices | Microsoft Intune |
+| Cloud admin | Microsoft 365 admin center |
+| Remote access | Quick Assist, Remote Desktop |
+| Terminal | Windows, Linux and network switch commands |
+| Knowledge base | The team's how-to articles |
+
+- **18 practice calls** by phone, email and chat, from beginner to advanced. Take any one with the guide, or five in a row without it.
+- **Five people to be:** Jordan (first line), Sam (second line), Casey (third line), Morgan (the manager), and Alex, who isn't in IT and reports the problems.
+- **You find the answer.** Ask questions, look around, pin what matters as evidence, make the fix, then check with the person before closing.
+- **Never lost.** Each step says why it matters, "Show me how" says exactly where to go, and IT words can be tapped to see what they mean.
+- **Mistakes teach.** Skipping approval or a test is allowed, and comes up in the review at the end.
+
+It runs entirely in the browser. A ticket is plain data (`src/simulator/data/`) that one engine plays, so a new ticket needs no new code, and a test plays every ticket from start to finish.
+
+## The full ticket system
+
+At `/queue` is the multi-user system the simulator grew out of: a real ITIL workflow with logging, priorities, SLA tracking and L1/L2/L3 escalation, on a relational database. Sign in with one click as any role. (Every demo account uses the password `password123`, shown on the login page itself.)
 
 **Docs:** [`docs/BUILD_LOG.md`](docs/BUILD_LOG.md) is a stage-by-stage history of how this project was built and why.
 
@@ -16,14 +40,14 @@ This app simulates the day-to-day tool an IT service desk agent works in: loggin
 - **Impact vs. Urgency vs. Priority** — Impact (how much of the business is affected) and Urgency (how fast it needs fixing) are captured independently and combined via a priority matrix to derive Priority (P1–P4). See `src/types/itil.ts`.
 - **SLA (Service Level Agreement) tracking** — each priority level has a target response time and resolution time; every incident stores its own SLA due dates, calculated at creation. Response and Resolution are tracked as two separate promises, each with its own permanent breached/met verdict recorded the moment it's actually met (`respondedAt`/`slaResponseBreached` on first contact, `resolvedAt`/`slaResolveBreached` on resolution) rather than staying a countdown that goes stale once the moment has passed. A manager's dashboard surfaces a proactive **"SLA at risk"** view — tickets already breached, plus tickets in the last 20% of their SLA window regardless of priority (a P1 with 10 minutes left and a P4 with 10 hours left can both be "at risk" relative to their own window) — see `getSlaRisk` in `src/types/itil.ts`.
 - **Support Tiers (L1 / L2 / L3) & Escalation** — incidents are assigned to Level 1 (service desk), Level 2 (technical support), or Level 3 (specialist/engineering) agents. Escalating a ticket always moves it UP a tier (never back to the customer) and hands it to that tier's queue rather than one named person — see `getNextTier` in `src/types/itil.ts`.
-- **Role-scoped dashboards** — the home page is a different view depending on who's signed in: a customer sees only the tickets they reported, an agent sees their own claimed tickets plus their tier's unclaimed queue, and a manager sees everything. The `currentTier` field on each incident is what makes an unassigned, escalated ticket still routable to the right tier's queue.
+- **Role-scoped dashboards** — `/queue` is a different view depending on who's signed in: a customer sees only the tickets they reported, an agent sees their own claimed tickets plus their tier's unclaimed queue, and a manager sees everything. The `currentTier` field on each incident is what makes an unassigned, escalated ticket still routable to the right tier's queue.
 - **Real authentication** — email/password accounts with bcrypt-hashed passwords and a signed session (JWT in an HttpOnly cookie, verified on every request — see `src/lib/session.ts`), not a cookie you could edit in devtools to become anyone. Self-registration always creates a Customer account; L1/L2/L3 and Manager accounts are provisioned internally, the same way a real IT department doesn't let anyone sign themselves up as a support agent.
 - **Per-visitor demo sandboxing**: every seeded demo account (including Manager) is a single shared row anyone can sign into with one click, so without this, one visitor's real submitted tickets would be visible to every other stranger who happens to click the same account. A separate, long-lived browser cookie (`demo_session`, distinct from the login cookie, see `src/lib/demo-session.ts`) tags everything a visitor creates. Switching roles in the same browser still shows your own work; a different visitor, even signed into the exact same shared account, never sees it. The app's built-in seed and generated baseline content stays visible to everyone, only what a visitor personally adds is private.
 - **Search & filter** — `/incidents` lets you search by text (ticket number, title, description) and filter by status/priority/category, still bounded by the same role visibility as the dashboard — an L1 agent searching can't surface a ticket they have no reason to see.
 - **Resolve vs. Close as separate steps** — Resolving records the fix; Closing is a separate confirmation (by the requester or a manager) that the fix actually held. A `RESOLVED` ticket can't be closed by just anyone, and the SLA-breach flag is calculated and permanently recorded the moment a ticket is resolved.
 - **Audit trail** — every status change, assignment, escalation, resolution, closure, and comment on an incident is recorded as an `IncidentActivity`, so a ticket's full history is visible on its detail page.
 - **Simulated email notifications** — `/inbox` is what the service desk would have emailed you in a real deployment (no real email is ever sent). An agent gets notified the moment a ticket is assigned to them; a customer gets notified the first time their ticket is picked up, if it's escalated, resolved, or closed on their behalf; comments notify whoever's on the other side of the conversation. Deliberately not spammy — a ticket bouncing between agents after an escalation only notifies the customer once, on the actual first response, not every hand-off.
-- **Simulated incoming tickets** — a real support queue never sits empty; without something refilling it, a practice queue does. Any agent or manager can click **"🔄 Simulate new tickets arriving"** to inject a fresh batch of realistic tickets (`src/data/incident-templates.ts`, 18 templates across every category), each attributed to one of a small pool of fictional employees (`src/data/npc-employees.ts`) rather than the same one repeated name. New tickets always start at the L1 tier — matching real ITIL, and matching how they'd need to actually be escalated up by hand to reach L2/L3, not pre-placed there.
+- **Simulated incoming tickets** — a real support queue never sits empty; without something refilling it, a practice queue does. Any agent or manager can click **"Simulate new tickets arriving"** to inject a fresh batch of realistic tickets (`src/data/incident-templates.ts`, 18 templates across every category), each attributed to one of a small pool of fictional employees (`src/data/npc-employees.ts`) rather than the same one repeated name. New tickets always start at the L1 tier — matching real ITIL, and matching how they'd need to actually be escalated up by hand to reach L2/L3, not pre-placed there.
 - **In-app guidance, not just docs** — each dashboard (customer, agent, manager) opens with a plain-language explanation of what that role is for and what to do next, with ITSM terms defined inline rather than assumed. The goal is that someone with zero prior ITSM vocabulary can open the app and understand what they're looking at without reading external documentation first.
 
 This project builds one ITIL process completely before expanding to the next; five processes are now built (Incident, Problem, Change, Service Request, Knowledge Management).
@@ -44,9 +68,9 @@ This project builds one ITIL process completely before expanding to the next; fi
 
 `/knowledge-base` (agent and manager only, never customer-facing) is a searchable library of documented fixes and answers, so the next agent who runs into something already answered doesn't start from scratch. This is a genuinely different thing from a Problem's Known Error, not a duplicate of it: a Known Error only exists once a formal root-cause investigation is already underway, while most of what a real service desk writes up (how to map a network drive, how to request VPN access) never needed one at all, it's just a common question worth answering once and reusing forever. An article can be written up directly, or from a resolved Problem's own page (its workaround or root cause pre-fills the draft), tracked with its own lifecycle: `DRAFT` (being written, not yet searchable or linkable), `PUBLISHED` (live and reusable), and `RETIRED` (outdated, kept on record rather than deleted, and can be re-published later). The real payoff shows up on the incident itself, same idea as Problem's workaround-linking: once an agent links a published article to an open ticket, its solution text shows up directly on that ticket's page, and the assigned agent gets notified if someone else made the link. See `KnowledgeArticle` / `KnowledgeArticleActivity` in `prisma/schema.prisma` and `src/actions/knowledge.ts` / `src/actions/knowledge-workflow.ts` for the lifecycle logic.
 
-## Training Simulator
+## Quick quiz
 
-`/training` is a practice mode, separate from the real ticket queue: a report comes in, written the way it would actually arrive, including some vagueness on purpose, you pick your first diagnostic step from a set of multiple-choice options, and immediately see whether that choice was right (with an explanation either way) followed by how the issue was actually resolved. Attempts are tracked per user (retrying is expected, the goal is getting it right eventually, not on the first try), so `/training` also shows a running score. 18 scenarios across every incident category (Network, Software, Hardware, Access, Account, Other) and all three difficulty levels, each teaching a distinct triage or security-awareness lesson, including one about pushing back on a senior executive pressuring for a policy exception, and one about recovering a lost authenticator instead of just disabling two-factor auth. See `prisma/schema.prisma` (`TrainingScenario` / `TrainingChoice` / `TrainingAttempt`) and `src/data/training-scenarios.ts` for the content.
+`/training` is a multiple-choice practice mode, separate from the real ticket queue: a report comes in, written the way it would actually arrive, including some vagueness on purpose, you pick your first diagnostic step from a set of multiple-choice options, and immediately see whether that choice was right (with an explanation either way) followed by how the issue was actually resolved. Attempts are tracked per user (retrying is expected, the goal is getting it right eventually, not on the first try), so `/training` also shows a running score. 18 scenarios across every incident category (Network, Software, Hardware, Access, Account, Other) and all three difficulty levels, each teaching a distinct triage or security-awareness lesson, including one about pushing back on a senior executive pressuring for a policy exception, and one about recovering a lost authenticator instead of just disabling two-factor auth. See `prisma/schema.prisma` (`TrainingScenario` / `TrainingChoice` / `TrainingAttempt`) and `src/data/training-scenarios.ts` for the content.
 
 **Three channels, not just phone calls:** a real service desk fields email and chat too, and each calls for a genuinely different response, not just the same explanation in a different box. `TrainingScenario.channel` (`PHONE` / `EMAIL` / `CHAT`) drives both the transcript UI (a phone call reads as a transcript, an email shows a subject line and a proper written body, a chat shows a fast, casual message thread) and the written-response grading rubric below it. The triage question and multiple-choice reveal are identical across channels, that's the same skill regardless of how the report arrived, only the reply format and its grading criteria change.
 
@@ -56,7 +80,7 @@ This project builds one ITIL process completely before expanding to the next; fi
 
 ## Reports
 
-`/reports` is manager-only, and unlike everywhere else in the app, it isn't hands-on ticket work: it's the analytics/leadership side of the job, watching SLA compliance, spotting where the backlog is piling up, and reporting on how the desk is doing overall. Every number is computed live from the same Incident/Problem/Change/Service Request/Knowledge Base data the rest of the app already generates, no separate mock dataset: SLA compliance overall and broken down by priority, average resolution time by priority, ticket volume by category, current unclaimed backlog by support tier, the escalation rate (what share of tickets an L1 agent couldn't resolve alone), and a summary row across the other four processes (active Known Errors, change success rate, requests awaiting approval, average request fulfillment time, published/draft knowledge base articles). Rendered as plain server-side percentage-width bars, no charting library and no client JavaScript, consistent with the rest of the app. See `app/reports/page.tsx` and `src/components/bar-chart.tsx`.
+`/reports` is manager-only, and unlike everywhere else in the app, it isn't hands-on ticket work: it's the analytics/leadership side of the job, watching SLA compliance, spotting where the backlog is piling up, and reporting on how the desk is doing overall. Every number is computed live from the same Incident/Problem/Change/Service Request/Knowledge Base data the rest of the app already generates, no separate mock dataset: SLA compliance overall and broken down by priority, average resolution time by priority, ticket volume by category, current unclaimed backlog by support tier, the escalation rate (what share of tickets an L1 agent couldn't resolve alone), and a summary row across the other four processes (active Known Errors, change success rate, requests awaiting approval, average request fulfillment time, published/draft knowledge base articles). Rendered as plain server-side percentage-width bars, no charting library and no client JavaScript, consistent with the rest of the app. See `app/(site)/reports/page.tsx` and `src/components/bar-chart.tsx`.
 
 ## Tech Stack
 
@@ -71,8 +95,11 @@ This project builds one ITIL process completely before expanding to the next; fi
 ```
 proxy.ts                    # Assigns every browser its demo_session cookie on first visit
 app/
-  page.tsx                  # Home page — personal "my work" dashboard, role-scoped (requires sign-in)
-  layout.tsx                 # Root HTML layout, header shows signed-in user + sign out, unread inbox badge
+  page.tsx                  # Home page: the simulator, no sign-in or database
+  layout.tsx                 # Root HTML layout, fonts and page title
+app/(site)/                 # The full ticket system. The folder name isn't part of the URL
+  layout.tsx                 # Header with menu, signed-in user, sign out, unread inbox badge
+  queue/page.tsx              # Personal "my work" dashboard, role-scoped (requires sign-in)
   login/page.tsx              # Sign-in form + one-click "quick demo sign-in" for each seeded role
   signup/page.tsx              # Customer self-registration
   inbox/page.tsx               # Simulated email notifications — viewing it marks everything read
@@ -99,7 +126,7 @@ app/
   reports/
     page.tsx                    # Manager-only KPI dashboard: SLA compliance, backlog, volume, escalation rate
   training/
-    page.tsx                     # Training Simulator home — every scenario + your score + "Start a shift"
+    page.tsx                     # Quick quiz home — every scenario + your score + "Start a shift"
     [id]/page.tsx                  # One "call": transcript, multiple-choice question, then the reveal
   shift/
     [id]/page.tsx                  # Shift Mode: 5 rounds back-to-back, no retries, ends in a summary
@@ -111,6 +138,17 @@ prisma/
                                 # a worked problem/change/service-request/knowledge-article example, training scenarios
   migrations/                 # Versioned history of schema changes
 src/
+  simulator/
+    data/                      # Every ticket, call, person, system, article and glossary word
+    types.ts                    # What a ticket is made of
+    engine.ts                    # Plays any ticket: talking, fixing, escalating, closing
+    conditions.ts                 # The small "is this step done?" language tickets use
+    conversation.ts                # Matches what you type to something the person can answer
+    terminal.ts                     # The commands and what they print
+    alex.ts                          # Reporting a problem, as Alex
+    store.ts                          # The running game, kept in the browser tab
+    play.test.ts                       # Plays every ticket from start to finish
+    components/                         # The screen: shell, guide, and one file per tool
   lib/
     prisma.ts                  # Shared Prisma client instance (with the PostgreSQL driver adapter)
     session.ts                  # Signs/verifies the session JWT cookie -> current User
@@ -122,6 +160,7 @@ src/
     sequential-number.ts            # Derives the next INC/PRB/CHG number from the highest existing one
     grade-written-answer.ts        # Grades a written training answer via the Gemini API
   actions/
+    simulator.ts                # Server Action: AI marking of a reply written in the simulator
     auth.ts                     # Server Actions: login, signup, quick demo sign-in, logout
     incidents.ts                 # Server Action: create a new incident (derives priority + SLA dates)
     incident-workflow.ts          # Server Actions for the rest of the lifecycle: take, reassign,

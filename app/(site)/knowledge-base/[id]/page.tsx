@@ -89,7 +89,7 @@ export default async function KnowledgeArticleDetailPage({
             </div>
           </div>
 
-          <h1 className="mt-2 text-xl font-semibold text-black dark:text-zinc-50">
+          <h1 className="mt-2 text-2xl font-semibold text-black dark:text-zinc-50">
             {article.title}
           </h1>
 

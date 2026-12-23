@@ -24,7 +24,7 @@ export default async function NewIncidentPage() {
   return (
     <main className="mx-auto flex w-full max-w-lg flex-col gap-6 py-16 px-6">
       <div>
-        <h1 className="text-xl font-semibold text-black dark:text-zinc-50">
+        <h1 className="text-3xl font-semibold text-black dark:text-zinc-50">
           Log a New Incident
         </h1>
         <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">

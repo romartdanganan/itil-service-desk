@@ -1506,4 +1506,15 @@ A direct follow-up question after Reports: what else was still missing from a co
 
 **Verified with Playwright**, signed in as the L3 agent: confirmed the nav link and list page group drafts separately from results, confirmed KB000001's detail page renders its symptoms/solution/source-problem link correctly, linked it to an open incident and confirmed the incident page then showed the documented solution text directly, confirmed the link dropdown only ever offered published articles (never the draft), wrote a new draft end to end and published it, and confirmed a customer sign-in gets redirected away from `/knowledge-base` entirely. Caught and fixed one real bug in this same pass: the incident audit-trail entry for a new link read `KNOWLEDGE_ARTICLE_LINKED`, and the existing activity-label rendering (`activity.type.replace("_", " ")`) only replaces the *first* underscore, so it displayed as "KNOWLEDGE ARTICLE_LINKED" instead of readable text, the first activity type in the app with two underscores instead of one. Renamed the enum value to `ARTICLE_LINKED` (matching the existing `PROBLEM_LINKED`/`INCIDENT_LINKED` naming shape) rather than patching the shared display helper, fixed with a direct `ALTER TYPE ... RENAME VALUE` against the database so no data was lost. All test articles, links, and notifications created during this verification pass were removed from the live database afterward.
 
+## Stage 37: Rebuilding the simulator as a computer you use
+
+The redesigned pages looked better but a new user still didn't know what to do on them: a ticket said the payroll system was down, and there was nothing to do about it. So the front of the app is now the job itself.
+
+- The home page is an analyst's computer with nine tools. You ask questions, look things up, run commands, change settings, and fix the problem, rather than choosing an answer from a list.
+- It began as a clickable prototype. A new-user test of it led to most of the guidance: "you've found it, press Pin this", a way to undo a wrong change, and answers to questions typed in your own words.
+- Tickets are data and one engine plays them all. Conditions like `"code & old | fixed"` say when a step is done, so the guide, the tools and the review can't disagree.
+- `play.test.ts` plays all of them, and checks that ignoring the wrong options really does lead to a clean finish.
+- It needs no sign-in and no database. The full ticket system is unchanged underneath and lives at `/queue`.
+- One look throughout: white, ink and a single red kept for things that are late or broken. Archivo and the carbon-copy ticket stubs are gone.
+
 *(Next stages get appended below as they're built.)*
