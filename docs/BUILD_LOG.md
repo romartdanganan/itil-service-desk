@@ -1537,4 +1537,15 @@ Two reviews, one of the design and one by a new user playing it, found the same 
 - **Quieter furniture.** The open tool is no longer a black block, the chat drops its column when there's only one person, and messages cover the tool's title rather than pushing the page down.
 - Scroll bars are thin and take the theme's colours. Lists and what you open from them scroll separately.
 
+## Stage 40: Callers who can take a joke
+
+Asking Harper "whats the time" got "Sure, it's 40417": the matcher treated "whats" as a shared word with "What's your staff number?".
+
+- Question words no longer count as a match, and everyday chat (the time, "how are you", "are you an AI?") gets a short written answer that ends by steering back to the problem.
+- Anything else that isn't about the ticket gets a polite "not sure" instead of a clue. Callers are still scripted, so it stays free, instant and correct.
+- `conversation.test.ts` puts 21 off-topic questions to every caller, and checks each still understands their own questions when typed.
+- Tool icons no longer shrink in a short window.
+
+---
+
 *(Next stages get appended below as they're built.)*

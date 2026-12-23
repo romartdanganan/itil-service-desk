@@ -1,13 +1,12 @@
 import { holds } from "./conditions";
+import { QUESTION_WORDS, inTheirVoice, isOffTopic, offTopicReply, smallTalk } from "./small-talk";
 import type { Line, State, Ticket, TicketState } from "./types";
 import { currentTicket, personById } from "./world";
 
 // Works out what someone meant when they type a question instead of
 // picking a suggestion. No AI: it compares words with the lines the
-// ticket has, then falls back to answers that suit any caller.
-
-const COMMON_WORDS =
-  /^(the|and|you|your|can|could|would|please|that|this|what|does|did|have|has|are|was|for|with|its|it|is|do|to|of|on|in|me|my|now|there|just|any|hi|hello|been)$/;
+// ticket has, then falls back to answers that suit any caller. Questions
+// that aren't about the problem are answered in small-talk.ts.
 
 function keywords(text: string): Set<string> {
   return new Set(
@@ -15,7 +14,7 @@ function keywords(text: string): Set<string> {
       .toLowerCase()
       .replace(/[’']/g, "")
       .split(/[^a-z0-9]+/)
-      .filter((word) => word.length > 1 && !COMMON_WORDS.test(word))
+      .filter((word) => word.length > 1 && !QUESTION_WORDS.test(word))
       .map((word) => word.replace(/(ing|ed|es|s)$/, "")),
   );
 }
@@ -33,6 +32,11 @@ export function availableLines(ticket: Ticket, progress: TicketState, speaker: s
 export type Reply = { line: number } | { text: string };
 
 export function understand(state: State, speaker: string, typed: string): Reply {
+  const reply = findReply(state, speaker, typed);
+  return "text" in reply ? { text: inTheirVoice(currentTicket(state)!, speaker, reply.text) } : reply;
+}
+
+function findReply(state: State, speaker: string, typed: string): Reply {
   const ticket = currentTicket(state)!;
   const progress = state.tickets[ticket.id];
   const words = keywords(typed);
@@ -52,11 +56,14 @@ export function understand(state: State, speaker: string, typed: string): Reply 
   if (/pass ?word is|(tell|give|what).{0,12}your password/i.test(typed)) {
     return { text: "I’m not supposed to tell anyone my password, am I?" };
   }
-  if (/staff|\b(id|employee) ?(number|no)\b|prove|identity|who (you are|are you|am i)/i.test(typed)) {
+  const chat = smallTalk(state, speaker, typed);
+  if (chat) return { text: chat };
+  if (/\b(staff|id|employee) ?(number|no|id)\b|\byour (id|number)\b|prove|identity|who you are|(verify|confirm) you/i.test(typed)) {
     return best((l) => /staff number/i.test(l.text)) ?? { text: `It’s ${personById(speaker).staffNumber}.` };
   }
   const clear = best((l) => fits(l) && l.shared > 1);
   if (clear) return clear;
+  if (isOffTopic(ticket, typed)) return { text: offTopicReply(state, speaker, typed) };
 
   const asksIfWorking =
     /work(ing|s)?\b|fixed|better|arrive|did (it|that)|try (it|again|now)|any luck|all good/i.test(typed) &&
@@ -107,7 +114,7 @@ export function understand(state: State, speaker: string, typed: string): Reply 
     return { text: locked ? "Yes, completely locked out." : "I don’t think so." };
   }
   if (/urgent|deadline|by when|need it|soon/i.test(typed)) return { text: "As soon as you can, please." };
-  if (/^(thanks|thank you|great|ok|okay|bye|no problem|hi|hello|sorry)\b/i.test(typed.trim())) {
+  if (/^(thanks|thank you|great|ok|okay|no problem|sorry)\b/i.test(typed.trim())) {
     return { text: "Thank you. I’m still here if you need me." };
   }
   return {
