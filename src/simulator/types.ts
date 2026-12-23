@@ -171,6 +171,8 @@ export type Ticket = {
   reporter: string;
   contacts?: string[];
   title: string;
+  /** What they want sorted, in their words: "Can we sort my password?" */
+  about: string;
   priority: number;
   impact: number;
   urgency: number;

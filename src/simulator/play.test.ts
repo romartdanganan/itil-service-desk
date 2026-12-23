@@ -3,6 +3,7 @@ import { factsIn, holds, live } from "./conditions";
 import { availableLines } from "./conversation";
 import { GLOSSARY } from "./data/glossary";
 import * as engine from "./engine";
+import { openTicket as open } from "./test-helpers";
 import type { Action, Command, State, Tab, Ticket } from "./types";
 import { FACTS, PRIORITY, TEAM, TICKETS, connectedMachine, currentTicket, panelsFor, personById, systemsFor } from "./world";
 
@@ -91,20 +92,6 @@ function tryEverything(state: State, ticket: Ticket) {
     }
     if (engine.escalate(state)) engine.secondLineFixes(state);
   }
-}
-
-function open(ticket: Ticket): State {
-  const state = engine.newState(ticket.role);
-  if (ticket.role === "calls") {
-    engine.startCall(state, ticket.id);
-    engine.answer(state);
-    engine.callerExplains(state);
-  } else {
-    if (state.ringing) engine.answer(state);
-    engine.openTicket(state, ticket.id);
-    engine.take(state);
-  }
-  return state;
 }
 
 describe("every ticket", () => {
