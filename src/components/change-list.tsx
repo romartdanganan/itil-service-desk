@@ -24,7 +24,7 @@ const STATUS_TONE: Record<Change["status"], "neutral" | "blue" | "red" | "amber"
   CLOSED: "neutral",
 };
 
-// Risk drives the stub colour, the same way priority does for incidents.
+// Risk drives the colour, the same way priority does for incidents.
 const RISK_TONE: Record<Change["risk"], TicketTone> = {
   HIGH: "p1",
   MEDIUM: "p2",

@@ -131,7 +131,7 @@ export function TrainingCall({
           {Object.entries(hiddenFields).map(([name, value]) => (
             <input key={name} type="hidden" name={name} value={value} />
           ))}
-          <h2 className="text-base font-bold text-black dark:text-zinc-50">{scenario.question}</h2>
+          <h2 className="text-base font-semibold text-black dark:text-zinc-50">{scenario.question}</h2>
           <div className="flex flex-col gap-2">
             {scenario.choices.map((choice) => (
               <label

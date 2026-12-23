@@ -92,7 +92,7 @@ export async function generateIncomingTickets() {
     });
   }
 
-  revalidatePath("/");
+  revalidatePath("/queue");
   revalidatePath("/incidents");
-  redirect("/");
+  redirect("/queue");
 }
