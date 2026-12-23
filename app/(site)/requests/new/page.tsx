@@ -65,7 +65,7 @@ export default async function NewServiceRequestPage({
           name="requestType"
           value={catalogItem?.requestType ?? "APPROVAL_REQUIRED"}
         />
-        {catalogItem && <input type="hidden" name="category" value={catalogItem.category} />}
+        {catalogItem && <input type="hidden" name="category" aria-label="Category" value={catalogItem.category} />}
 
         <div className="flex flex-col gap-1">
           <label htmlFor="title" className="text-sm font-medium">

@@ -301,6 +301,7 @@ export default async function IncidentDetailPage({
                     <input type="hidden" name="incidentId" value={incident.id} />
                     <select
                       name="problemId"
+                      aria-label="Problem to link"
                       required
                       defaultValue=""
                       className="flex-1 rounded border border-black/10 bg-white px-3 py-1.5 text-xs dark:border-white/10 dark:bg-zinc-900"
@@ -367,6 +368,7 @@ export default async function IncidentDetailPage({
                     <input type="hidden" name="incidentId" value={incident.id} />
                     <select
                       name="articleId"
+                      aria-label="Article to link"
                       required
                       defaultValue=""
                       className="flex-1 rounded border border-black/10 bg-white px-3 py-1.5 text-xs dark:border-white/10 dark:bg-zinc-900"
@@ -482,6 +484,7 @@ export default async function IncidentDetailPage({
                   <input type="hidden" name="incidentId" value={incident.id} />
                   <select
                     name="assigneeId"
+                    aria-label="Assign to"
                     required
                     defaultValue=""
                     className="flex-1 rounded border border-black/10 bg-white px-3 py-1.5 text-xs dark:border-white/10 dark:bg-zinc-900"

@@ -26,6 +26,8 @@ The home page is a pretend work computer with nine tools:
 - **Never lost.** Each step says why it matters, "Show me how" says exactly where to go, and IT words can be tapped to see what they mean.
 - **Mistakes teach.** Skipping approval or a test is allowed, and comes up in the review at the end.
 
+**Display** in the top corner of every page has seven themes (including high contrast, and gentler choices than plain white or black), three text sizes, an easier-to-read font and a less-movement setting. Choices are remembered in the browser. Colours live in `app/themes.css`, so a new theme is one block of colours.
+
 It runs entirely in the browser. A ticket is plain data (`src/simulator/data/`) that one engine plays, so a new ticket needs no new code, and a test plays every ticket from start to finish.
 
 ## The full ticket system
@@ -150,6 +152,7 @@ src/
     play.test.ts                       # Plays every ticket from start to finish
     components/                         # The screen: shell, guide, and one file per tool
   lib/
+    display.ts                 # Theme, text size, font and movement choices
     prisma.ts                  # Shared Prisma client instance (with the PostgreSQL driver adapter)
     session.ts                  # Signs/verifies the session JWT cookie -> current User
     password.ts                  # bcrypt hash/verify helpers
@@ -184,6 +187,7 @@ src/
     shift.ts                      # Server Actions: start a shift, answer the current call in one
     generate-tickets.ts            # Server Action: simulate a fresh batch of incoming tickets
   components/
+    display-menu.tsx              # The Display button and its panel
     login-form.tsx                # Client Component — inline error display via useActionState
     signup-form.tsx                # Same pattern, for self-registration
     incident-list.tsx               # Shared ticket-list rendering (used by the dashboard and search page)

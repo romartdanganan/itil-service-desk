@@ -1514,4 +1514,15 @@ The redesigned pages looked better but a new user still didn't know what to do o
 - It needs no sign-in and no database. The full ticket system is unchanged underneath and lives at `/queue`.
 - One look throughout: white, ink and a single red kept for things that are late or broken. Archivo and the carbon-copy ticket stubs are gone.
 
+---
+
+## Stage 38: Themes and accessibility
+
+A dark device gave you a nearly black app with no way out of it. A **Display** button on every page now opens seven themes, three text sizes, an easier-to-read font (Atkinson Hyperlegible) and a less-movement setting.
+
+- "Match my device" is still the default, but a dark device now gets Dusk, a soft blue-grey. Nearly black is a choice.
+- The theme is set by a small script before the page is drawn, so it never flashes the wrong colours.
+- Every theme was checked with axe on the simulator's tools and the main ticket pages: no WCAG A or AA failures. That turned up unlabelled dropdowns and faint labels in the dark theme, both fixed.
+- The phone menu can now be opened with a keyboard, and the simulator has a link to skip past its tools.
+
 *(Next stages get appended below as they're built.)*
