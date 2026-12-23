@@ -47,7 +47,7 @@ export async function login(
   if (result) {
     return result;
   }
-  redirect("/");
+  redirect("/queue");
 }
 
 /**
@@ -63,7 +63,7 @@ export async function quickDemoLogin(formData: FormData) {
   if (result) {
     throw new Error(result.error);
   }
-  redirect("/");
+  redirect("/queue");
 }
 
 export async function signup(
@@ -100,7 +100,7 @@ export async function signup(
   });
 
   await createSession(user.id);
-  redirect("/");
+  redirect("/queue");
 }
 
 export async function logout() {
