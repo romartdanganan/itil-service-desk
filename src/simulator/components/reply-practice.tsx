@@ -20,8 +20,8 @@ export function ReplyPractice({ ticket, prompt }: { ticket: string; prompt: stri
       <div role="status">
         {result?.problem === "signed-out" && (
           <p>
-            AI marking needs an account, so it isn’t overused.{" "}
-            <Link href="/login">Sign in with one click</Link>, then come back. Your place is kept.
+            AI marking needs an account, so it isn’t overused. <Link href="/login">Sign in with one click</Link>, then
+            come back. Your place is kept.
           </p>
         )}
         {result?.problem === "unavailable" && (

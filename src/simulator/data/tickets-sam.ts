@@ -13,7 +13,7 @@ export const SAM_TICKETS: Ticket[] = [
     openedAt: 534,
     rings: true,
     words:
-      "The payroll processing system is throwing a database error and payroll is supposed to run in two hours.",
+      "The payroll processing system is throwing a database error and the pay run is due this morning.",
     opening:
       "Finally! Payroll won’t open. It’s showing some database error, and I have to pay 200 people this morning.",
     facts: {
@@ -38,7 +38,7 @@ export const SAM_TICKETS: Ticket[] = [
       {
         text: "What’s the latest this can be fixed?",
         matches: /late|deadline|long|time|urgent|by when/i,
-        answer: "The bank takes our file until a quarter to one. After that, people get paid late.",
+        answer: "The bank takes our file until one o’clock. After that, people get paid late.",
       },
       {
         text: "It’s connecting again. Can you open a test batch before the real one?",

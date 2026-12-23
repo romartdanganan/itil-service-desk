@@ -85,6 +85,12 @@ a {
   text-underline-offset: 3px;
 }
 
+/* Thin scroll bars in the theme's own colours, with no track. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--edge) 65%, transparent) transparent;
+}
+
 /* Visible keyboard focus everywhere. */
 :focus-visible {
   outline: 2px solid var(--focus);
