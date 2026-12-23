@@ -45,7 +45,7 @@ async function loadIncident(incidentId: string) {
 
 function revalidateIncident(incidentId: string) {
   revalidatePath(`/incidents/${incidentId}`);
-  revalidatePath("/");
+  revalidatePath("/queue");
 }
 
 /**

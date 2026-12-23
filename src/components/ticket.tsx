@@ -6,10 +6,9 @@ import type { ReactNode } from "react";
 // type still has its own *-list.tsx deciding WHAT to show; this file only
 // decides how it looks, so the five lists can't drift into five styles.
 //
-// The look is a torn-off ticket stub: a tinted stub on the left carrying
-// the record number and its most important triage fact (priority, risk,
-// category), a perforated edge, then the title and details. Styles live
-// in app/globals.css under "Ticket stub".
+// Each record is one row: on the left its number and most important triage
+// fact (priority, risk, category), then the title and details. Only P1 is
+// red. Styles live in app/globals.css under "Rows in a list".
 
 export type TicketTone = "p1" | "p2" | "p3" | "p4" | "kb";
 
@@ -52,9 +51,8 @@ export function TicketCard({
   details: [label: string, value: ReactNode][];
   excerpt?: string;
 }) {
-  // Short codes like "P1" get the big expanded treatment; longer words
-  // like "Emergency" or "Access / Permissions" drop to a condensed size
-  // so they still fit the stub.
+  // Short codes like "P1" are set large; longer words like "Emergency" or
+  // "Access / Permissions" drop a size so they still fit.
   const isLong = code.length > 3;
   return (
     <li>
@@ -102,7 +100,7 @@ export function Flag({
     red: "bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300",
     amber: "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300",
     green: "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300",
-    blue: "bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300",
+    blue: "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300",
     neutral: "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300",
   };
   return <span className={`rounded-full px-2 py-0.5 ${tones[tone]}`}>{children}</span>;
@@ -121,18 +119,18 @@ export function TicketGroup({
 }) {
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="flex items-baseline gap-2 text-base font-bold text-black dark:text-zinc-50">
+      <h2 className="flex items-baseline gap-2 text-base font-semibold text-black dark:text-zinc-50">
         {title}
-        <span className="rounded-md bg-zinc-200/70 px-1.5 text-sm font-semibold tabular-nums text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+        <span className="text-sm font-normal tabular-nums text-zinc-500 dark:text-zinc-400">
           {count}
         </span>
       </h2>
       {count === 0 ? (
-        <p className="rounded-lg border border-dashed border-black/15 px-4 py-5 text-sm text-zinc-500 dark:border-white/15 dark:text-zinc-400">
+        <p className="border-y border-black/10 py-4 text-sm text-zinc-500 dark:border-white/10 dark:text-zinc-400">
           {emptyMessage}
         </p>
       ) : (
-        <ul className="flex flex-col gap-3">{children}</ul>
+        <ul>{children}</ul>
       )}
     </section>
   );

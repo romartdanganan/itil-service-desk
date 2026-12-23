@@ -131,7 +131,7 @@ export function TrainingCall({
           {Object.entries(hiddenFields).map(([name, value]) => (
             <input key={name} type="hidden" name={name} value={value} />
           ))}
-          <h2 className="text-base font-bold text-black dark:text-zinc-50">{scenario.question}</h2>
+          <h2 className="text-base font-semibold text-black dark:text-zinc-50">{scenario.question}</h2>
           <div className="flex flex-col gap-2">
             {scenario.choices.map((choice) => (
               <label
@@ -166,7 +166,7 @@ export function TrainingCall({
                   : "text-red-900 dark:text-red-300"
               }`}
             >
-              {answeredChoice.isCorrect ? "✓ Correct" : "✗ Not quite"}
+              {answeredChoice.isCorrect ? "Correct" : "Not quite"}
             </p>
             <p className="mt-1 text-black dark:text-zinc-50">&ldquo;{answeredChoice.text}&rdquo;</p>
             <p className="mt-2 text-zinc-700 dark:text-zinc-300">{answeredChoice.explanation}</p>
