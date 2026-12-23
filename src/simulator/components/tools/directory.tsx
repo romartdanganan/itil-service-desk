@@ -216,24 +216,29 @@ function RecoveryEmail({ state, id }: { state: State; id: string }) {
 function AddToGroup({ state, id }: { state: State; id: string }) {
   const options = groupNames.filter((name) => !isInGroup(state, id, name));
   return (
-    <form
-      className="inline-form"
-      onSubmit={(event) => {
-        event.preventDefault();
-        const group = String(new FormData(event.currentTarget).get("group"));
-        update((draft) => addToGroup(draft, id, group));
-      }}
-    >
-      <label htmlFor="add-group">Add to a group</label>
-      <div>
-        <select id="add-group" name="group">
-          {options.map((name) => (
-            <option key={name}>{name}</option>
-          ))}
-        </select>
-        <button className="btn quiet">Add</button>
-      </div>
-    </form>
+    <details className="more">
+      <summary>Add to a group</summary>
+      <form
+        className="inline-form"
+        onSubmit={(event) => {
+          event.preventDefault();
+          const group = String(new FormData(event.currentTarget).get("group"));
+          update((draft) => addToGroup(draft, id, group));
+        }}
+      >
+        <label htmlFor="add-group" className="hidden-label">
+          Group
+        </label>
+        <div>
+          <select id="add-group" name="group">
+            {options.map((name) => (
+              <option key={name}>{name}</option>
+            ))}
+          </select>
+          <button className="btn quiet">Add</button>
+        </div>
+      </form>
+    </details>
   );
 }
 

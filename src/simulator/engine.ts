@@ -147,20 +147,19 @@ export function showList(state: State) {
 }
 
 /** The step the guide is on, or null when the ticket is closed. */
-export function currentStep(state: State): (Step & { index: number; done: number }) | null {
+export function currentStep(state: State): (Step & { index: number }) | null {
   const ticket = currentTicket(state);
   const progress = progressOf(state);
   if (!ticket || !progress || progress.status === "done") return null;
   const index = ticket.steps.findIndex((step) => !holds(progress, step.doneWhen));
   if (index < 0) return null;
-  const done = ticket.steps.filter((step) => holds(progress, step.doneWhen)).length;
-  return { ...ticket.steps[index], index, done };
+  return { ...ticket.steps[index], index };
 }
 
 /** True when the answer to this step is on screen but hasn't been pinned. */
 export function foundButNotPinned(progress: TicketState, step: Step): boolean {
   const facts = factsIn(step.doneWhen);
-  return facts.some((f) => progress.seen.includes(f)) && !facts.some((f) => progress.pins.includes(f));
+  return facts.some((f) => progress.onScreen.includes(f)) && !facts.some((f) => progress.pins.includes(f));
 }
 
 export function nextTicket(state: State): Ticket | undefined {
@@ -177,9 +176,12 @@ export function togglePin(state: State, fact: string) {
   else pins.splice(at, 1);
 }
 
-export function markSeen(state: State, fact: string) {
-  const seen = progressOf(state)?.seen;
-  if (seen && !seen.includes(fact)) seen.push(fact);
+/** Keeps track of which facts are on the screen right now. */
+export function markOnScreen(state: State, ticket: string, fact: string, visible: boolean) {
+  const progress = state.tickets[ticket];
+  if (!progress) return;
+  progress.onScreen = progress.onScreen.filter((item) => item !== fact);
+  if (visible) progress.onScreen.push(fact);
 }
 
 /* ---------- talking to people ---------- */

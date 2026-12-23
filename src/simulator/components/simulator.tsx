@@ -55,7 +55,7 @@ function TopBar({ state }: ToolProps) {
       <b>Service desk</b>
       <span className="clock">
         {clock(state.now)}
-        {state.lastStep > 0 && <small> +{state.lastStep} min</small>}
+        {state.lastStep > 0 && <small key={state.now}> +{state.lastStep} min</small>}
       </span>
       <span className="soft who">{who}</span>
       <DisplayMenu />
@@ -70,6 +70,7 @@ function Desk({ state }: ToolProps) {
   const page = useRef<HTMLDivElement>(null);
   const tool = TOOLS.find((item) => item.id === state.tool)!;
   const place = [state.tool, state.current, state.showList, state.person, state.group, state.tab].join();
+  const choosingCall = state.role === "calls" && state.tool === "tickets" && !state.current;
   const finished = state.current && state.tickets[state.current]?.status === "done";
 
   // Start at the top whenever a different page opens inside the tool.
@@ -82,8 +83,12 @@ function Desk({ state }: ToolProps) {
       <ToolBar state={state} />
       <main id="open-tool" tabIndex={-1}>
         <div className="tool-head">
-          <h1>{tool.name}</h1>
-          <p className="soft">{tool.about}</p>
+          <h1>{choosingCall ? "Practice calls" : tool.name}</h1>
+          {!choosingCall && (
+            <p className="soft">
+              <span>{tool.about}</span> <span>{tool.like}</span>
+            </p>
+          )}
         </div>
         <div aria-live="polite">
           {state.notice && (
@@ -139,7 +144,8 @@ function ToolBar({ state }: ToolProps) {
   // On a phone the tools scroll sideways, so keep the open one in view.
   useEffect(() => {
     const open = bar.current?.querySelector<HTMLElement>("[aria-current=page]");
-    if (open && bar.current) bar.current.scrollLeft = open.offsetLeft - (bar.current.clientWidth - open.offsetWidth) / 2;
+    if (open && bar.current)
+      bar.current.scrollLeft = open.offsetLeft - (bar.current.clientWidth - open.offsetWidth) / 2;
   }, [state.tool]);
 
   return (

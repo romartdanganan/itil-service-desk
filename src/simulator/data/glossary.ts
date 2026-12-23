@@ -106,7 +106,7 @@ export const GLOSSARY: Record<string, { term: string; meaning: string }> = {
     meaning:
       "Multi-factor or two-factor authentication. Signing in with a code as well as a password.",
   },
-  "two-factor": { term: "Two-factor", meaning: "Signing in with a code as well as a password." },
+  "two-factor": { term: "Two-factor", meaning: "Signing in with a code as well as a password. The directory calls it two-step sign-in (MFA)." },
   authenticator: {
     term: "Authenticator app",
     meaning: "A phone app that makes the codes for two-factor sign-in.",

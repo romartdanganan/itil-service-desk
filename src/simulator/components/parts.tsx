@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { live } from "../conditions";
-import { markSeen, perform, progressOf, saveSettings, togglePin } from "../engine";
+import { markOnScreen, perform, progressOf, saveSettings, togglePin } from "../engine";
 import { update } from "../store";
 import type { Action, Live, Panel, Row, SettingsForm, State } from "../types";
 import { FACTS } from "../world";
@@ -17,12 +17,14 @@ export type ToolProps = { state: State };
 export function PinButton({ state, fact }: { state: State; fact?: string }) {
   const progress = progressOf(state);
   const usable = Boolean(fact && FACTS[fact] && progress && progress.status !== "done");
-  const seen = Boolean(fact && progress?.seen.includes(fact));
+  const ticket = state.current;
 
-  // Remember it's been on screen, so the guide can say "you've found it".
+  // Tell the guide this can be pinned from here, for as long as it can.
   useEffect(() => {
-    if (usable && !seen) update((draft) => markSeen(draft, fact!));
-  }, [usable, seen, fact]);
+    if (!usable || !ticket) return;
+    update((draft) => markOnScreen(draft, ticket, fact!, true));
+    return () => void update((draft) => markOnScreen(draft, ticket, fact!, false));
+  }, [usable, ticket, fact]);
 
   if (!usable) return null;
   const pinned = progress!.pins.includes(fact!);
@@ -66,7 +68,8 @@ export function Actions({ state, actions }: { state: State; actions?: Action[] }
             disabled={done}
             onClick={() => update((draft) => perform(draft, action))}
           >
-            {done ? `Done: ${action.label}` : action.label}
+            {done && <span aria-label="Done: ">✓ </span>}
+            {action.label}
           </button>
         );
       })}
@@ -90,8 +93,17 @@ export function Settings({ state, form, name }: { state: State; form?: SettingsF
       {form.fields.map((field) => (
         <div key={field.id} className="field">
           <label htmlFor={`${name}${field.id}`}>
-            {field.label}
-            {field.hint && <small> {field.hint}</small>}
+            {/^[A-Z_]+$/.test(field.label) ? (
+              // A setting's raw name means little yet, so its meaning leads.
+              <>
+                {field.hint} <small className="raw">{field.label}</small>
+              </>
+            ) : (
+              <>
+                {field.label}
+                {field.hint && <small> {field.hint}</small>}
+              </>
+            )}
           </label>
           <div className="field-value">
             <select id={`${name}${field.id}`} name={field.id} defaultValue={progress.values[name + field.id] ?? 0}>

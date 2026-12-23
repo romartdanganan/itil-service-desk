@@ -50,47 +50,55 @@ export const TEAM: Record<Role, { name: string; first: string; job: string; comp
   calls: { name: "Practice calls", first: "", job: "First line", computer: "DESK-PC" },
 };
 
-export const TOOLS: { id: Tool; name: string; about: string }[] = [
+export const TOOLS: { id: Tool; name: string; about: string; /** The real products it copies. */ like: string }[] = [
   {
     id: "tickets",
     name: "Tickets",
-    about: "Works like ServiceNow or Jira Service Management. Every job IT does is recorded here.",
+    about: "Every job IT does is recorded here.",
+    like: "Like ServiceNow or Jira Service Management",
   },
-  { id: "phone", name: "Phone and chat", about: "Works like Teams and a desk phone. Ask before you guess." },
+  { id: "phone", name: "Phone and chat", about: "Ask before you guess.", like: "Like Teams and a desk phone" },
   {
     id: "directory",
     name: "Directory",
-    about: "Works like Active Directory or Microsoft Entra ID. Every account, and what it’s allowed to open.",
+    about: "Every account, and what it’s allowed to open.",
+    like: "Like Active Directory or Microsoft Entra ID",
   },
   {
     id: "monitoring",
     name: "Monitoring",
-    about: "Works like Azure Monitor, Datadog or PRTG. Shows which systems are healthy.",
+    about: "Shows which systems are healthy.",
+    like: "Like Azure Monitor, Datadog or PRTG",
   },
   {
     id: "devices",
     name: "Devices",
-    about: "Works like Microsoft Intune or Jamf. Every work laptop, what’s on it, and what you can send to it.",
+    about: "Every work laptop, what’s on it, and what you can send to it.",
+    like: "Like Microsoft Intune or Jamf",
   },
   {
     id: "cloud",
     name: "Cloud admin",
-    about: "Works like the Microsoft 365 admin center and Azure portal. The online services everyone uses.",
+    about: "The online services everyone uses.",
+    like: "Like the Microsoft 365 admin center and Azure portal",
   },
   {
     id: "remote",
     name: "Remote access",
-    about: "Works like Quick Assist, TeamViewer or Remote Desktop. See and use another computer from yours.",
+    about: "See and use another computer from yours.",
+    like: "Like Quick Assist, TeamViewer or Remote Desktop",
   },
   {
     id: "terminal",
     name: "Terminal",
-    about: "Works like the Command Prompt that comes with Windows. Type a command, press Enter.",
+    about: "Type a command, press Enter.",
+    like: "Like the Command Prompt that comes with Windows",
   },
   {
     id: "knowledge",
     name: "Knowledge base",
-    about: "Works like Confluence or ServiceNow Knowledge. Someone has often solved it before.",
+    about: "Someone has often solved it before.",
+    like: "Like Confluence or ServiceNow Knowledge",
   },
 ];
 
@@ -160,7 +168,9 @@ export function suggestedCommands(state: State, remote: boolean): Suggestion[] {
   const access = currentTicket(state)?.groupAccess;
   const person = access ? allPeople[access.person] : PEOPLE.jamie;
   return [
-    ...(currentTicket(state)?.commands ?? [{ example: "ping files.acmeco.example", description: "Is that server switched on?" }]),
+    ...(currentTicket(state)?.commands ?? [
+      { example: "ping files.acmeco.example", description: "Is that server switched on?" },
+    ]),
     { example: `net user ${loginName(person)} /domain`, description: "Show an account and its groups" },
     { example: `net group "${access?.group ?? "Team-Share-Edit"}" /domain`, description: "Show who’s in a group" },
     { example: "ipconfig", description: "This computer’s address" },

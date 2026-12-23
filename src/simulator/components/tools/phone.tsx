@@ -38,6 +38,7 @@ export function Phone({ state }: ToolProps) {
     return <OpenTicketFirst>Open a ticket first, then you can talk to the person who reported it.</OpenTicketFirst>;
   }
 
+  const contacts = [ticket.reporter, ...(ticket.contacts ?? [])];
   const isReporter = person === ticket.reporter;
   const introduced = !isReporter || progress.flags.met;
   const asked = new Set(messages.map((message) => message.line));
@@ -48,21 +49,26 @@ export function Phone({ state }: ToolProps) {
     .slice(0, 5);
 
   return (
-    <div className="columns talk">
-      <SideList
-        items={[ticket.reporter, ...(ticket.contacts ?? [])].map((id) => ({
-          id,
-          title: personById(id).name,
-          detail: personById(id).job,
-          chosen: id === person,
-        }))}
-        onChoose={(id) =>
-          update((draft) => {
-            draft.contact = id;
-          })
-        }
-      />
+    <div className={contacts.length > 1 ? "columns talk" : "talk"}>
+      {contacts.length > 1 && (
+        <SideList
+          items={contacts.map((id) => ({
+            id,
+            title: personById(id).name,
+            detail: personById(id).job,
+            chosen: id === person,
+          }))}
+          onChoose={(id) =>
+            update((draft) => {
+              draft.contact = id;
+            })
+          }
+        />
+      )}
       <div className="chat">
+        <p className="chat-head">
+          <b>{personById(person).name}</b> <span className="soft">{personById(person).job}</span>
+        </p>
         <div className="messages" ref={list} role="log">
           {isReporter && !ticket.rings && state.role !== "calls" && (
             <div className="message">

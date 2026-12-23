@@ -17,13 +17,13 @@ export const MORGAN_TICKETS: Ticket[] = [
     facts: {
       sick: "The ticket is on hold with Pat, who went home sick at 8:15.",
       free: "Casey has nothing urgent today, and can get onto the database server.",
-      bank: "The bank needs the payroll file by a quarter to one.",
+      bank: "The bank needs the payroll file by one o’clock.",
     },
     lines: [
       {
         text: "What’s the very latest it can be fixed?",
         matches: /late|deadline|when|time/i,
-        answer: "The bank needs the file by a quarter to one.",
+        answer: "The bank needs the file by one o’clock.",
         fact: "bank",
       },
       {
