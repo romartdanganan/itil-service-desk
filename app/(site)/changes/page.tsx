@@ -110,12 +110,14 @@ export default async function ChangesPage({
           <input
             type="text"
             name="q"
+            aria-label="Search"
             defaultValue={q}
             placeholder="Search title, description, or change number..."
             className="min-w-[200px] flex-1 rounded border border-black/10 bg-white px-3 py-1.5 text-sm dark:border-white/10 dark:bg-zinc-900"
           />
           <select
             name="status"
+            aria-label="Status"
             defaultValue={statusFilter}
             className="rounded border border-black/10 bg-white px-3 py-1.5 text-sm dark:border-white/10 dark:bg-zinc-900"
           >
@@ -128,6 +130,7 @@ export default async function ChangesPage({
           </select>
           <select
             name="type"
+            aria-label="Type"
             defaultValue={typeFilter}
             className="rounded border border-black/10 bg-white px-3 py-1.5 text-sm dark:border-white/10 dark:bg-zinc-900"
           >
@@ -140,6 +143,7 @@ export default async function ChangesPage({
           </select>
           <select
             name="risk"
+            aria-label="Risk"
             defaultValue={riskFilter}
             className="rounded border border-black/10 bg-white px-3 py-1.5 text-sm dark:border-white/10 dark:bg-zinc-900"
           >
@@ -152,6 +156,7 @@ export default async function ChangesPage({
           </select>
           <select
             name="category"
+            aria-label="Category"
             defaultValue={categoryFilter}
             className="rounded border border-black/10 bg-white px-3 py-1.5 text-sm dark:border-white/10 dark:bg-zinc-900"
           >

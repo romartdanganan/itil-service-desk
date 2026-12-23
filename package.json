@@ -12,6 +12,7 @@
     "postinstall": "prisma generate"
   },
   "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
     "@fontsource-variable/host-grotesk": "^5.3.1",
     "@fontsource/ibm-plex-mono": "^5.3.2",
     "@prisma/adapter-pg": "^7.9.1",

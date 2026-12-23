@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { prisma } from "@/src/lib/prisma";
 import { getActiveUser } from "@/src/lib/session";
+import { DisplayMenu } from "@/src/components/display-menu";
 import { logout } from "@/src/actions/auth";
 import { ROLE_LABELS, isAgentRole } from "@/src/types/itil";
 import { Role } from "@/app/generated/prisma/client";
@@ -104,15 +105,18 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
               toggles it, and peer-checked below shows the stacked menu.
               Sits outside both flex rows so it's a shared ancestor's
               child of everything that reacts to it. */}
-          <input type="checkbox" id="nav-toggle" className="peer hidden" />
+          <input type="checkbox" id="nav-toggle" className="peer sr-only lg:hidden" />
 
           <div className="flex items-center justify-between gap-6 px-4 py-2.5 sm:px-6">
             <Link href="/queue" className="text-[1.05rem] font-semibold text-black dark:text-zinc-50">
               Service desk
             </Link>
+            <div className="ml-auto lg:order-last lg:ml-0">
+              <DisplayMenu />
+            </div>
 
             {/* Desktop: everything in one row, unchanged from before. */}
-            <div className="hidden items-center gap-1 lg:flex">
+            <div className="ml-auto hidden items-center gap-1 lg:flex">
               <nav className="flex items-center gap-0.5">{navLinks}</nav>
               <div className="ml-3 flex items-center gap-3 border-l border-black/10 pl-4 dark:border-white/10">
                 {accountBlock}
@@ -124,7 +128,6 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
                 and overlap on narrow screens. */}
             <label
               htmlFor="nav-toggle"
-              aria-label="Toggle menu"
               className="flex cursor-pointer items-center rounded-md border border-black/15 px-3 py-1.5 text-sm font-medium text-zinc-700 dark:border-white/15 dark:text-zinc-300 lg:hidden"
             >
               Menu

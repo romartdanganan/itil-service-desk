@@ -100,6 +100,24 @@
   font-weight: 600;
 }
 
+/* Appears when you Tab to it, to get past the list of tools. */
+.sim .skip {
+  position: absolute;
+  z-index: 50;
+  top: 8px;
+  left: 8px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: var(--foreground);
+  color: var(--background);
+}
+.sim .skip:not(:focus) {
+  clip-path: inset(50%);
+}
+.sim #open-tool:focus {
+  outline: none;
+}
+
 /* ---------- Buttons and fields ---------- */
 
 .sim button,
@@ -126,7 +144,7 @@
     border-color 0.15s;
 }
 .sim .btn:hover {
-  background: light-dark(#3a3d40, #cfd1d2);
+  background: color-mix(in srgb, var(--foreground) 84%, var(--background));
 }
 .sim .btn.quiet {
   border-color: var(--edge);
@@ -216,7 +234,12 @@
 .sim .home {
   width: min(100% - 40px, 860px);
   margin: auto;
-  padding: clamp(48px, 12vh, 130px) 0 60px;
+  padding: clamp(20px, 5vh, 56px) 0 60px;
+}
+.sim .home-top {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1.5rem;
 }
 .sim .home h1 {
   max-width: 12em;
@@ -243,7 +266,7 @@
 }
 .sim .people button {
   display: grid;
-  grid-template-columns: 160px minmax(0, 1fr) auto;
+  grid-template-columns: 10rem minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 4px 24px;
   width: 100%;
@@ -267,7 +290,7 @@
 
 .sim .desktop {
   display: grid;
-  grid-template-columns: 112px minmax(0, 1fr) 330px;
+  grid-template-columns: 7rem minmax(0, 1fr) 20.625rem;
   grid-template-rows: auto minmax(0, 1fr);
   height: 100dvh;
 }
@@ -493,7 +516,7 @@
 
 .sim .columns {
   display: grid;
-  grid-template-columns: 210px minmax(0, 1fr);
+  grid-template-columns: 13rem minmax(0, 1fr);
 }
 .sim .side {
   padding: 12px;
@@ -546,7 +569,7 @@
 
 .sim .rows > div {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) 92px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) 5.75rem;
   align-items: center;
   gap: 2px 20px;
   padding: 11px 0;
@@ -624,7 +647,7 @@
 
 .sim .events li {
   display: grid;
-  grid-template-columns: 110px minmax(0, 1fr) auto;
+  grid-template-columns: 6.875rem minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 6px 16px;
   padding: 11px 0;
@@ -736,7 +759,7 @@
 }
 .sim .message {
   display: grid;
-  grid-template-columns: 80px minmax(0, 1fr) auto;
+  grid-template-columns: 5rem minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 4px 14px;
   padding: 9px 0;
@@ -908,7 +931,7 @@
 .sim .monitor {
   margin-top: 10px;
   overflow: hidden;
-  border: 10px solid light-dark(#202224, #34373a);
+  border: 10px solid light-dark(#202224, color-mix(in srgb, var(--foreground) 20%, var(--background)));
   border-radius: 12px;
 }
 .sim .monitor .tabs {
@@ -941,8 +964,8 @@
 
 .sim .terminal {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 250px;
-  background: #151617;
+  grid-template-columns: minmax(0, 1fr) 15.625rem;
+  background: var(--screen);
   color: #e9e9e7;
 }
 .sim .tool > .terminal {
@@ -1129,10 +1152,10 @@
 
 @media (max-width: 1150px) {
   .sim .desktop {
-    grid-template-columns: 92px minmax(0, 1fr) 280px;
+    grid-template-columns: 5.75rem minmax(0, 1fr) 17.5rem;
   }
   .sim .columns {
-    grid-template-columns: 170px minmax(0, 1fr);
+    grid-template-columns: 10.5rem minmax(0, 1fr);
   }
   .sim .terminal {
     grid-template-columns: minmax(0, 1fr);
@@ -1179,7 +1202,7 @@
     border-top: 1px solid var(--rule);
   }
   .sim .desktop > nav button {
-    flex: 0 0 78px;
+    flex: 0 0 4.9rem;
     padding: 6px 2px;
   }
   .sim aside {

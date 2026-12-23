@@ -199,7 +199,7 @@ export default async function ProblemDetailPage({
               <div className="mt-3 flex flex-wrap gap-2">
                 {problem.ownerId !== activeUser.id && (
                   <form action={takeProblem}>
-                    <input type="hidden" name="problemId" value={problem.id} />
+                    <input type="hidden" name="problemId" aria-label="Problem to link" value={problem.id} />
                     <button className="rounded-md bg-foreground px-4 py-1.5 text-xs font-semibold text-background transition-colors hover:bg-zinc-700 dark:hover:bg-zinc-300">
                       Take problem
                     </button>
@@ -208,7 +208,7 @@ export default async function ProblemDetailPage({
               </div>
 
               <form action={recordWorkaround} className="mt-3 flex flex-col gap-2">
-                <input type="hidden" name="problemId" value={problem.id} />
+                <input type="hidden" name="problemId" aria-label="Problem to link" value={problem.id} />
                 <label className="text-xs font-medium text-zinc-500">
                   Record a workaround (makes this a Known Error)
                 </label>
@@ -226,7 +226,7 @@ export default async function ProblemDetailPage({
               </form>
 
               <form action={resolveProblem} className="mt-3 flex flex-col gap-2">
-                <input type="hidden" name="problemId" value={problem.id} />
+                <input type="hidden" name="problemId" aria-label="Problem to link" value={problem.id} />
                 <label className="text-xs font-medium text-zinc-500">
                   Resolve with the permanent fix
                 </label>
@@ -248,7 +248,7 @@ export default async function ProblemDetailPage({
             <div className="rounded-lg border border-black/10 bg-white p-4 dark:border-white/10 dark:bg-zinc-900">
               <h2 className="text-sm font-semibold text-black dark:text-zinc-50">Reassign</h2>
               <form action={reassignProblem} className="mt-3 flex gap-2">
-                <input type="hidden" name="problemId" value={problem.id} />
+                <input type="hidden" name="problemId" aria-label="Problem to link" value={problem.id} />
                 <select
                   name="ownerId"
                   required
@@ -281,7 +281,7 @@ export default async function ProblemDetailPage({
                 incident, there is no customer to confirm the fix held.
               </p>
               <form action={closeProblem} className="mt-3">
-                <input type="hidden" name="problemId" value={problem.id} />
+                <input type="hidden" name="problemId" aria-label="Problem to link" value={problem.id} />
                 <button className="rounded-md bg-foreground px-4 py-1.5 text-xs font-semibold text-background transition-colors hover:bg-zinc-700 dark:hover:bg-zinc-300">
                   Close problem
                 </button>
@@ -292,7 +292,7 @@ export default async function ProblemDetailPage({
           <div className="rounded-lg border border-black/10 bg-white p-4 dark:border-white/10 dark:bg-zinc-900">
             <h2 className="text-sm font-semibold text-black dark:text-zinc-50">Add a comment</h2>
             <form action={addProblemComment} className="mt-3 flex flex-col gap-2">
-              <input type="hidden" name="problemId" value={problem.id} />
+              <input type="hidden" name="problemId" aria-label="Problem to link" value={problem.id} />
               <textarea
                 name="message"
                 required

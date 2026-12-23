@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { DisplayMenu } from "@/src/components/display-menu";
 import { PRACTICE_CALLS } from "../data/practice-calls";
 import { newState } from "../engine";
 import { setGame, useSimulator } from "../store";
@@ -20,6 +21,9 @@ export function Home() {
   const solved = PRACTICE_CALLS.filter((call) => scores[call.id]).length;
   return (
     <main className="home">
+      <div className="home-top">
+        <DisplayMenu />
+      </div>
       <h1>Sit down at an IT analyst’s computer.</h1>
       <p className="lede">
         The phone rings, tickets come in, and the tools are in front of you. Find out what’s wrong and fix it. A guide
