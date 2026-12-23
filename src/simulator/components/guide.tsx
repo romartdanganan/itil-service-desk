@@ -27,12 +27,10 @@ export function Guide({ state }: ToolProps) {
   if (!ticket) return state.role === "calls" ? <BeforeCall state={state} /> : <Welcome state={state} />;
   return (
     <>
-      <p className="soft small">{ticket.id}</p>
-      <h2>{ticket.title}</h2>
+      <h2 className="working-on">{ticket.title}</h2>
       {state.role === "calls" ? (
-        <p className="soft">
-          {state.shift ? `Call ${state.shift.index + 1} of ${state.shift.ids.length}` : LEVELS[ticket.level!]}.{" "}
-          {ticket.channel === "CHAT" ? "They need a quick answer." : "Take your time."}
+        <p className="soft small">
+          {state.shift ? `Call ${state.shift.index + 1} of ${state.shift.ids.length}` : LEVELS[ticket.level!]}
         </p>
       ) : (
         <Deadline state={state} />
@@ -59,7 +57,9 @@ function Welcome({ state }: ToolProps) {
 
 function BeforeCall({ state }: ToolProps) {
   const channel = state.ringing && getTicket(state.ringing).channel;
-  const title = channel ? { PHONE: "Phone call", EMAIL: "Email", CHAT: "Chat" }[channel] + " coming in." : "Practice calls";
+  const title = channel
+    ? { PHONE: "Phone call", EMAIL: "Email", CHAT: "Chat" }[channel] + " coming in."
+    : "Practice calls";
   const { shift } = state;
   return (
     <>
@@ -118,19 +118,22 @@ function NextStep({ state }: ToolProps) {
     );
   }
   const hint = `${state.current}:${step.index}`;
+  const found = foundButNotPinned(progress, step);
   return (
     <div className="next-step">
       <p className="soft small">
-        Step {step.done + 1} of {currentTicket(state)!.steps.length}
+        Step {step.index + 1} of {currentTicket(state)!.steps.length}
       </p>
       <h3>{step.title}</h3>
-      {foundButNotPinned(progress, step) && (
-        <p className="found">You’ve found it. Press ‘Pin this’ next to it, so it goes in your evidence.</p>
-      )}
-      {step.why && (
-        <p>
-          <Explain>{step.why}</Explain>
-        </p>
+      {/* One instruction at a time: once it's on screen, pinning it is all that's left. */}
+      {found ? (
+        <p className="found">It’s on this screen. Press ‘Pin this’ next to it to keep it as evidence.</p>
+      ) : (
+        step.why && (
+          <p>
+            <Explain>{step.why}</Explain>
+          </p>
+        )
       )}
       {state.openHint === hint ? (
         <>
@@ -150,33 +153,40 @@ function NextStep({ state }: ToolProps) {
   );
 }
 
+const SHOWN = 3;
+
 function Evidence({ state }: ToolProps) {
   const { pins } = progressOf(state)!;
   // Folded away on a phone, where it would push the tool off the screen.
   const [startsOpen] = useState(() => window.innerWidth > 900);
+  const [all, setAll] = useState(false);
+  if (!pins.length) return null;
+  const newestFirst = pins.toReversed();
   return (
     <details className="evidence" open={startsOpen}>
       <summary>
-        Your evidence {pins.length > 0 && <span className="soft">{pins.length}</span>}
+        Your evidence <span className="soft">{pins.length}</span>
       </summary>
-      {pins.length ? (
-        <ul>
-          {pins.map((fact) => (
-            <li key={fact}>
-              {FACTS[fact]}
-              <button
-                type="button"
-                className="link soft"
-                aria-label={`Unpin: ${FACTS[fact]}`}
-                onClick={() => update((draft) => togglePin(draft, fact))}
-              >
-                Unpin
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="soft">When you see something that matters, press ‘Pin this’ and it’s kept here.</p>
+      <ul>
+        {(all ? newestFirst : newestFirst.slice(0, SHOWN)).map((fact) => (
+          <li key={fact}>
+            <span>{FACTS[fact]}</span>
+            <button
+              type="button"
+              className="unpin"
+              title="Unpin"
+              aria-label={`Unpin: ${FACTS[fact]}`}
+              onClick={() => update((draft) => togglePin(draft, fact))}
+            >
+              ×
+            </button>
+          </li>
+        ))}
+      </ul>
+      {pins.length > SHOWN && (
+        <button type="button" className="link small" onClick={() => setAll(!all)}>
+          {all ? "Show fewer" : `Show all ${pins.length}`}
+        </button>
       )}
     </details>
   );

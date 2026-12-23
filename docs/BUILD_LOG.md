@@ -1528,4 +1528,16 @@ A dark device gave you a nearly black app with no way out of it. A **Display** b
 - Every theme was checked with axe on the simulator's tools and the main ticket pages: no WCAG A or AA failures. That turned up unlabelled dropdowns and faint labels in the dark theme, both fixed.
 - The phone menu can now be opened with a keyboard, and the simulator has a link to skip past its tools.
 
+---
+
+## Stage 39: A calmer simulator
+
+Two reviews, one of the design and one by a new user playing it, found the same thing: nothing was missing, but everything was on screen at once.
+
+- **Four text sizes** instead of eight, and one spacing scale. Lines now only divide columns and the rows of real lists.
+- **One instruction at a time.** When the answer is on screen, the guide says to pin it and nothing else. It now knows what is on screen, so it no longer says so after you've moved on.
+- **Details on request.** A ticket shows what the person said; its fields and activity are under "Ticket details". Evidence shows the newest three. Adding someone to a group is folded away.
+- **Quieter furniture.** The open tool is no longer a black block, the chat drops its column when there's only one person, and messages cover the tool's title rather than pushing the page down.
+- Scroll bars are thin and take the theme's colours. Lists and what you open from them scroll separately.
+
 *(Next stages get appended below as they're built.)*

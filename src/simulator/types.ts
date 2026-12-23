@@ -216,8 +216,8 @@ export type Ticket = {
 export type TicketState = {
   status: "new" | "open" | "done";
   pins: string[];
-  /** Facts the player has had on screen, pinned or not. */
-  seen: string[];
+  /** Facts that can be pinned from what's open right now. */
+  onScreen: string[];
   flags: Record<string, true>;
   /** Chosen option per form field. */
   values: Record<string, number>;

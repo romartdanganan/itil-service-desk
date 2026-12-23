@@ -1782,6 +1782,7 @@ export const PRACTICE_CALLS: Ticket[] = [
       },
       {
         text: "Sure, I’ll turn it off.",
+        after: "!fixed",
         matches: /turn.*off|disable/i,
         answer: "Great, thanks!",
         lesson:
@@ -2812,6 +2813,7 @@ export const PRACTICE_CALLS: Ticket[] = [
       },
       {
         text: "OK, just for today.",
+        after: "!code",
         matches: /just for today|turn it off|sure|ok\b/i,
         answer: "ur the best",
         lesson:

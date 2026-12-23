@@ -6,7 +6,7 @@ import type { State } from "./types";
 // Where the running game lives. It's kept in this browser tab only, so a
 // refresh carries on where you left off and nothing is sent anywhere.
 
-const GAME_KEY = "desk-game-1";
+const GAME_KEY = "desk-game-2";
 const SCORES_KEY = "desk-calls-solved";
 
 export type Scores = Record<string, "solved" | "clean">;
