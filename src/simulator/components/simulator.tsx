@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { DisplayMenu } from "@/src/components/display-menu";
 import { answer, callerExplains, currentStep, openTool } from "../engine";
 import { clock } from "../format";
 import { setGame, update, updateLater, useSimulator } from "../store";
@@ -46,12 +47,18 @@ function TopBar({ state }: ToolProps) {
       : `${TEAM[state.role].name}, ${TEAM[state.role].job.toLowerCase()}`;
   return (
     <header>
+      {state.role !== "alex" && (
+        <a href="#open-tool" className="skip">
+          Skip to the open tool
+        </a>
+      )}
       <b>Service desk</b>
       <span className="clock">
         {clock(state.now)}
         {state.lastStep > 0 && <small> +{state.lastStep} min</small>}
       </span>
       <span className="soft who">{who}</span>
+      <DisplayMenu />
       <button type="button" className="link" onClick={() => setGame(null)}>
         {state.role === "calls" ? "Leave" : "Switch person"}
       </button>
@@ -73,7 +80,7 @@ function Desk({ state }: ToolProps) {
   return (
     <>
       <ToolBar state={state} />
-      <main>
+      <main id="open-tool" tabIndex={-1}>
         <div className="tool-head">
           <h1>{tool.name}</h1>
           <p className="soft">{tool.about}</p>

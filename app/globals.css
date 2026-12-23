@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./themes.css";
 
 /*
  * Visual identity: white, ink and one red.
@@ -13,19 +14,20 @@
  * the app picks up the palette automatically, light and dark.
  */
 
+/* `dark:` classes follow the chosen theme, not only the device. */
+@custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
+
+/* The colours themselves are in themes.css. */
 :root {
-  color-scheme: light dark;
-  --background: light-dark(#ffffff, #121313);
-  --foreground: light-dark(#151617, #f0f0ef);
-  --soft: light-dark(#62656a, #a2a5a8);
-  --rule: light-dark(#e6e7e8, #2a2c2d);
-  --edge: light-dark(#8b8e92, #74787b);
-  --wash: light-dark(#f6f6f6, #1b1c1d);
-  --hot: light-dark(#d5152e, #ff6d77);
   --link: var(--foreground);
+  --focus: var(--foreground);
+  --screen: #151617; /* the simulator's terminal, dark in every theme */
 }
 
 @theme {
+  --font-sans: "Host Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+
   --color-zinc-50: #f6f6f6;
   --color-zinc-100: #efeff0;
   --color-zinc-200: #e6e7e8;
@@ -64,8 +66,6 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "Host Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
 }
 
 body {
@@ -87,7 +87,7 @@ a {
 
 /* Visible keyboard focus everywhere. */
 :focus-visible {
-  outline: 2px solid var(--foreground);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
   border-radius: 3px;
 }
@@ -158,4 +158,127 @@ li:last-child > form > .ticket {
 select {
   min-width: 0;
   max-width: 100%;
+}
+
+/* The phone menu is a hidden checkbox, so show focus on its label. */
+#nav-toggle:focus-visible ~ div label[for="nav-toggle"] {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* ---------- Display menu (src/components/display-menu.tsx) ---------- */
+
+.display-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.25rem;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+.display-button:hover {
+  text-decoration: underline;
+}
+.display-button svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.display-button path {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* Sits in the corner without dimming the page, so you can see each
+   choice take effect behind it. */
+.display-panel {
+  width: min(22rem, 100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  margin: 12px 12px auto auto;
+  overflow: auto;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: var(--background);
+  box-shadow: 0 16px 48px rgb(0 0 0 / 0.25);
+  color: var(--foreground);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.display-panel::backdrop {
+  background: none;
+}
+.display-body {
+  padding: 1rem 1.25rem 1.25rem;
+}
+.display-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.display-panel .display-body .display-head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.display-head button {
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 6px;
+  background: var(--foreground);
+  color: var(--background);
+  font-weight: 600;
+  cursor: pointer;
+}
+.display-panel fieldset {
+  margin-top: 1rem;
+}
+.display-panel legend {
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+.display-panel .display-body label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.display-panel input {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+.display-panel small {
+  display: block;
+  color: var(--soft);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.display-theme {
+  padding: 0.3rem 0;
+}
+.display-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+.display-swatch {
+  display: flex;
+  flex: none;
+  width: 3.5rem;
+  height: 2.25rem;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+}
+.display-swatch span {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  background: var(--background);
+  color: var(--foreground);
+  font-weight: 600;
 }

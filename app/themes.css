@@ -1,0 +1,181 @@
+/*
+ * Themes. Each one sets the same few colours, plus the zinc and blue
+ * scales the ordinary pages use (see globals.css). `data-theme` is set on
+ * <html> by src/lib/display.ts, and on each swatch in the display menu,
+ * which is how a swatch shows its own colours.
+ *
+ * Text is at least 4.5:1 against its background in all of them.
+ */
+
+[data-theme="light"] {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #151617;
+  --soft: #62656a;
+  --rule: #e6e7e8;
+  --edge: #8b8e92;
+  --wash: #f6f6f6;
+  --hot: #d5152e;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #121313;
+  --foreground: #f0f0ef;
+  --soft: #a2a5a8;
+  --rule: #2a2c2d;
+  --edge: #74787b;
+  --wash: #1b1c1d;
+  --hot: #ff6d77;
+  --color-zinc-500: #8f9295; /* some small labels use this one in both modes */
+}
+
+/* Warm, like a printed page. */
+[data-theme="paper"] {
+  color-scheme: light;
+  --background: #f8f1e2;
+  --foreground: #2c2419;
+  --soft: #635b4f;
+  --rule: #ddd6c8;
+  --edge: #888073;
+  --wash: #eee7d8;
+  --hot: #b3202c;
+  --screen: #251f15;
+  --color-white: #fdf9f0;
+  --color-black: #2c2419;
+  --color-zinc-50: #f0e9da;
+  --color-zinc-100: #eae3d4;
+  --color-zinc-200: #e2dacc;
+  --color-zinc-300: #cfc8ba;
+  --color-zinc-400: #a69f92;
+  --color-zinc-500: #675f53;
+  --color-zinc-600: #61594d;
+  --color-zinc-700: #4d4539;
+  --color-zinc-800: #40382d;
+  --color-zinc-900: #352d22;
+  --color-zinc-950: #2c2419;
+  --color-blue-50: #eae3d4;
+  --color-blue-100: #eae3d4;
+  --color-blue-300: #cfc8ba;
+  --color-blue-400: #a69f92;
+  --color-blue-800: #4d4539;
+  --color-blue-900: #2c2419;
+  --color-blue-950: #352d22;
+}
+
+/* Soft green, easy to look at for a long time. */
+[data-theme="sage"] {
+  color-scheme: light;
+  --background: #eaf1e8;
+  --foreground: #1c2b22;
+  --soft: #546057;
+  --rule: #cfd7ce;
+  --edge: #79847b;
+  --wash: #e0e7de;
+  --hot: #b3202c;
+  --screen: #18251d;
+  --color-white: #f6faf5;
+  --color-black: #1c2b22;
+  --color-zinc-50: #e2e9e0;
+  --color-zinc-100: #dce3da;
+  --color-zinc-200: #d3dbd2;
+  --color-zinc-300: #c1c9c0;
+  --color-zinc-400: #98a299;
+  --color-zinc-500: #58645b;
+  --color-zinc-600: #525e55;
+  --color-zinc-700: #3d4b42;
+  --color-zinc-800: #313f36;
+  --color-zinc-900: #25342b;
+  --color-zinc-950: #1c2b22;
+  --color-blue-50: #dce3da;
+  --color-blue-100: #dce3da;
+  --color-blue-300: #c1c9c0;
+  --color-blue-400: #98a299;
+  --color-blue-800: #3d4b42;
+  --color-blue-900: #1c2b22;
+  --color-blue-950: #25342b;
+}
+
+/* Dark, but a gentle blue-grey instead of black. */
+[data-theme="dusk"] {
+  color-scheme: dark;
+  --background: #262c3a;
+  --foreground: #e9ecf3;
+  --soft: #b8bcc5;
+  --rule: #3f4552;
+  --edge: #9196a0;
+  --wash: #303643;
+  --hot: #ff929a;
+  --screen: #1b202b;
+  --color-black: #262c3a;
+  --color-zinc-50: #e1e4ec;
+  --color-zinc-100: #dbdfe6;
+  --color-zinc-200: #d4d7df;
+  --color-zinc-300: #ced1d9;
+  --color-zinc-400: #b4b8c1;
+  --color-zinc-500: #9fa3ad;
+  --color-zinc-600: #595e6a;
+  --color-zinc-700: #515661;
+  --color-zinc-800: #3c414e;
+  --color-zinc-900: #303543;
+  --color-zinc-950: #262c3a;
+  --color-blue-50: #e1e4ec;
+  --color-blue-100: #dbdfe6;
+  --color-blue-300: #ced1d9;
+  --color-blue-400: #b4b8c1;
+  --color-blue-800: #515661;
+  --color-blue-900: #303543;
+  --color-blue-950: #303543;
+}
+
+/* Pure black and white, strong outlines and a yellow focus ring. */
+[data-theme="contrast"] {
+  color-scheme: dark;
+  --background: #000000;
+  --foreground: #ffffff;
+  --soft: #e4e4e4;
+  --rule: #9a9a9a;
+  --edge: #ffffff;
+  --wash: #1a1a1a;
+  --hot: #ffa3aa;
+  --screen: #000000;
+  --focus: #ffd400;
+  --color-black: #000000;
+  --color-zinc-300: #ffffff;
+  --color-zinc-400: #e4e4e4;
+  --color-zinc-500: #d6d6d6;
+  --color-zinc-600: #d6d6d6;
+  --color-zinc-800: #2a2a2a;
+  --color-zinc-900: #000000;
+  --color-zinc-950: #000000;
+  --color-blue-950: #1a1a1a;
+}
+[data-theme="contrast"] :where([class*="border"], .ticket) {
+  border-color: #9a9a9a;
+}
+[data-theme="contrast"] :focus-visible {
+  outline-width: 3px;
+}
+
+/* ---------- The other display choices ---------- */
+
+/* Everything is sized in rem, so this scales the whole app. */
+[data-size="large"] {
+  font-size: 115%;
+}
+[data-size="larger"] {
+  font-size: 130%;
+}
+
+/* Atkinson Hyperlegible, made by the Braille Institute so that similar
+   letters are hard to mix up. Only downloaded if it's chosen. */
+:root[data-font="readable"] {
+  --font-sans: "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+[data-motion="less"] *,
+[data-motion="less"] ::before,
+[data-motion="less"] ::after {
+  animation: none !important;
+  transition: none !important;
+}
