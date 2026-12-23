@@ -45,9 +45,7 @@ export function Tickets({ state }: ToolProps) {
 
 function Queue({ state, role }: { state: State; role: Role }) {
   const isDone = (id: string) => state.tickets[id].status === "done";
-  const tickets = ticketsFor(role).sort(
-    (a, b) => Number(isDone(a.id)) - Number(isDone(b.id)) || fixBy(a) - fixBy(b),
-  );
+  const tickets = ticketsFor(role).sort((a, b) => Number(isDone(a.id)) - Number(isDone(b.id)) || fixBy(a) - fixBy(b));
   const finished = tickets.every((ticket) => isDone(ticket.id));
   return (
     <div className="pad">
@@ -155,13 +153,14 @@ function CallList() {
     <div className="pad calls">
       <div className="calls-head">
         <div>
-          <h2>Pick a call, or take five in a row</h2>
+          <h2>Pick a call to start</h2>
           <p className="soft">
-            Each one is a real problem to solve with your tools.{" "}
-            {solved ? `${solved} of ${PRACTICE_CALLS.length} solved.` : "The guide helps you through."}
+            {solved
+              ? `${solved} of ${PRACTICE_CALLS.length} solved.`
+              : "New to this? Take the first one. The guide helps you through."}
           </p>
         </div>
-        <button type="button" className="btn" onClick={beginShift}>
+        <button type="button" className="btn quiet" onClick={beginShift}>
           Take five, without the guide
         </button>
       </div>
@@ -196,7 +195,9 @@ function ShiftResult({ state }: ToolProps) {
     <div className="pad calls">
       <h2>{COUNTS[clean]} solved without a slip.</h2>
       <p className="soft">
-        {clean === 5 ? "You’d do well on a real desk." : "Try any of these again with the guide to see what you missed."}
+        {clean === 5
+          ? "You’d do well on a real desk."
+          : "Try any of these again with the guide to see what you missed."}
       </p>
       <ul className="choices">
         {ids.map((id) => (
@@ -243,6 +244,19 @@ function TicketRecord({ state }: ToolProps) {
         <Explain>{ticket.title}</Explain>
       </h2>
 
+      <p className="soft">
+        {[
+          STATUS[progress.status],
+          `${PRIORITY[ticket.priority]} priority`,
+          `${personById(ticket.reporter).name}, ${personById(ticket.reporter).department}`,
+        ].join(" · ")}
+      </p>
+      {!done && (
+        <blockquote>
+          <Explain>{ticket.words}</Explain>
+        </blockquote>
+      )}
+
       {progress.status === "new" && (
         <div className="bar">
           <button
@@ -262,7 +276,12 @@ function TicketRecord({ state }: ToolProps) {
       )}
       {progress.status === "open" && (
         <div className="bar">
-          <button type="button" className="btn quiet" aria-expanded={state.form === "resolve"} onClick={toggle("resolve")}>
+          <button
+            type="button"
+            className="btn quiet"
+            aria-expanded={state.form === "resolve"}
+            onClick={toggle("resolve")}
+          >
             Resolve
           </button>
           {canEscalate && (
@@ -293,44 +312,42 @@ function TicketRecord({ state }: ToolProps) {
             </section>
           ))}
 
-      <dl className="facts">
-        <Fact label="Number">{ticket.id}</Fact>
-        <Fact label="State">{STATUS[progress.status]}</Fact>
-        <Fact label="Reported by">
-          {personById(ticket.reporter).name}, {personById(ticket.reporter).department}
-        </Fact>
-        <Fact label="Assigned to">
-          {progress.status === "new" ? "Nobody yet" : isCall ? "You" : TEAM[state.role as Role].name}
-        </Fact>
-        <Fact label="Impact">
-          {LEVEL_NAMES[ticket.impact]}: {["one person", "a team", "many people"][ticket.impact]}
-        </Fact>
-        <Fact label="Urgency">
-          {LEVEL_NAMES[ticket.urgency]}: {["can wait", "needed today", "needed now"][ticket.urgency]}
-        </Fact>
-        <Fact label="Priority">
-          {ticket.priority} {PRIORITY[ticket.priority]}, from impact and urgency
-        </Fact>
-        {!isCall && <Fact label="Fix by">{clock(fixBy(ticket))}</Fact>}
-      </dl>
-
-      <h3>What {firstName(ticket.reporter)} said</h3>
-      <p>
-        <Explain>{ticket.words}</Explain>
-      </p>
-      {progress.log.length > 0 && (
-        <>
-          <h3>Activity</h3>
-          <ul className="events">
-            {progress.log.toReversed().map((entry, index) => (
-              <li key={index}>
-                <small>{clock(entry.at)}</small>
-                <p>{entry.text}</p>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
+      <details className="more">
+        <summary>Ticket details</summary>
+        <dl className="facts">
+          <Fact label="Number">{ticket.id}</Fact>
+          <Fact label="State">{STATUS[progress.status]}</Fact>
+          <Fact label="Reported by">
+            {personById(ticket.reporter).name}, {personById(ticket.reporter).department}
+          </Fact>
+          <Fact label="Assigned to">
+            {progress.status === "new" ? "Nobody yet" : isCall ? "You" : TEAM[state.role as Role].name}
+          </Fact>
+          <Fact label="Impact">
+            {LEVEL_NAMES[ticket.impact]}: {["one person", "a team", "many people"][ticket.impact]}
+          </Fact>
+          <Fact label="Urgency">
+            {LEVEL_NAMES[ticket.urgency]}: {["can wait", "needed today", "needed now"][ticket.urgency]}
+          </Fact>
+          <Fact label="Priority">
+            {ticket.priority} {PRIORITY[ticket.priority]}, from impact and urgency
+          </Fact>
+          {!isCall && <Fact label="Fix by">{clock(fixBy(ticket))}</Fact>}
+        </dl>
+        {progress.log.length > 0 && (
+          <>
+            <h3>Activity</h3>
+            <ul className="events">
+              {progress.log.toReversed().map((entry, index) => (
+                <li key={index}>
+                  <small>{clock(entry.at)}</small>
+                  <p>{entry.text}</p>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </details>
     </div>
   );
 }

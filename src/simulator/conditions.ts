@@ -15,7 +15,7 @@ export function holds(ticket: TicketState, condition: Condition): boolean {
     .some((option) => option.split("&").every((term) => check(ticket, term.trim())));
 }
 
-const EMPTY: TicketState = { status: "new", pins: [], seen: [], flags: {}, values: {}, lessons: [], log: [] };
+const EMPTY: TicketState = { status: "new", pins: [], onScreen: [], flags: {}, values: {}, lessons: [], log: [] };
 export const newTicketState = (): TicketState => structuredClone(EMPTY);
 
 /** Reads text or rows that may depend on how far the ticket has got. */

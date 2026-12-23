@@ -204,16 +204,16 @@ export const PLANNED_WORK: PlannedWork[] = [
     fact: "patch",
   },
   {
-    when: "Last night, 2:00 am",
-    what: "Access clean-up: remove people from groups they no longer use",
-    outcome: "Finished. 4 people removed from Team-Share-Edit.",
-    fact: "removed",
-  },
-  {
     when: "Last night, 1:00 am",
     what: "Building: power test on floor 5",
     outcome: "Finished. Power was off for an hour.",
     fact: "powertest",
+  },
+  {
+    when: "Last night, 2:00 am",
+    what: "Access clean-up: remove people from groups they no longer use",
+    outcome: "Finished. 4 people removed from Team-Share-Edit.",
+    fact: "removed",
   },
   {
     when: "Last night, 2:00 am",
