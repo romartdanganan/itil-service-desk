@@ -125,7 +125,7 @@ export default async function ChangeDetailPage({
             </div>
           </div>
 
-          <h1 className="mt-2 text-xl font-semibold text-black dark:text-zinc-50">
+          <h1 className="mt-2 text-2xl font-semibold text-black dark:text-zinc-50">
             {change.title}
           </h1>
           <p className="mt-2 whitespace-pre-wrap text-sm text-zinc-700 dark:text-zinc-300">

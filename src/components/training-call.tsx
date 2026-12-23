@@ -166,7 +166,7 @@ export function TrainingCall({
                   : "text-red-900 dark:text-red-300"
               }`}
             >
-              {answeredChoice.isCorrect ? "✓ Correct" : "✗ Not quite"}
+              {answeredChoice.isCorrect ? "Correct" : "Not quite"}
             </p>
             <p className="mt-1 text-black dark:text-zinc-50">&ldquo;{answeredChoice.text}&rdquo;</p>
             <p className="mt-2 text-zinc-700 dark:text-zinc-300">{answeredChoice.explanation}</p>

@@ -37,7 +37,7 @@ export default async function InboxPage() {
     <div className="flex flex-col flex-1 items-center">
       <main className="flex w-full max-w-2xl flex-col gap-6 py-16 px-6">
         <div>
-          <h1 className="text-2xl font-semibold text-black dark:text-zinc-50">Inbox</h1>
+          <h1 className="text-3xl font-semibold text-black dark:text-zinc-50">Inbox</h1>
           <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
             Simulated notifications — no real email is sent. This is what
             the service desk would have emailed {activeUser.name} in a

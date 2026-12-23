@@ -155,7 +155,7 @@ export default async function IncidentDetailPage({
         {created && (
           <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm dark:border-emerald-900 dark:bg-emerald-950/40">
             <p className="font-semibold text-emerald-900 dark:text-emerald-300">
-              ✓ Logged as {incident.ticketNumber}
+              Logged as {incident.ticketNumber}
             </p>
             <p className="mt-1 text-emerald-800 dark:text-emerald-400">
               This is your new ticket — bookmark this page, or find it
@@ -179,7 +179,7 @@ export default async function IncidentDetailPage({
             </div>
           </div>
 
-          <h1 className="mt-2 text-xl font-semibold text-black dark:text-zinc-50">
+          <h1 className="mt-2 text-2xl font-semibold text-black dark:text-zinc-50">
             {incident.title}
           </h1>
           <p className="mt-2 whitespace-pre-wrap text-sm text-zinc-700 dark:text-zinc-300">

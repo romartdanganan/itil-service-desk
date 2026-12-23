@@ -99,7 +99,7 @@ export default async function ShiftPage({
       <div className="flex flex-col flex-1 items-center">
         <main className="flex w-full max-w-2xl flex-col gap-6 py-16 px-6">
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            📋 Shift in progress — no retries once you answer, same as a real one.
+            Shift in progress — no retries once you answer, same as a real one.
           </p>
           <TrainingCall
             scenario={scenario}
@@ -125,7 +125,7 @@ export default async function ShiftPage({
     <div className="flex flex-col flex-1 items-center">
       <main className="flex w-full max-w-2xl flex-col gap-6 py-16 px-6">
         <div>
-          <h1 className="text-2xl font-semibold text-black dark:text-zinc-50">Shift complete</h1>
+          <h1 className="text-3xl font-semibold text-black dark:text-zinc-50">Shift complete</h1>
           <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
             {correctCount} of {shift.scenarioIds.length} correct, in {formatDuration(durationMs)}.
           </p>
