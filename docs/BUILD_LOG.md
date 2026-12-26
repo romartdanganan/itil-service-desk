@@ -9,8 +9,8 @@ the real history in `git log`, not a cleaned-up retelling.
 ## How this project is being built
 
 Every architectural choice below was either worked through before it was
-built or weighed up as a real tradeoff. The working pattern for
-every stage has been the same:
+built or weighed up as a real tradeoff. The working pattern for every
+stage has been the same:
 
 1. Build one complete, working slice of functionality (not a partial
    sketch of many features).
@@ -915,7 +915,7 @@ Judging whether a written explanation is clear, accurate, and
 appropriately toned is not a job for keyword matching, it is a real
 judgment call, so this uses an LLM to grade instead of a rubric of
 required phrases. The model is Google's Gemini API,
-specifically because Gemini's API has a genuinely free tier
+chosen specifically because Gemini's API has a genuinely free tier
 with no credit card required, which mattered a lot here: a portfolio
 project meant to be cloned and run by anyone should not require the
 next person to pay for an API just to see every feature work. Called
