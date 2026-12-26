@@ -1,10 +1,8 @@
 # Build Log
 
 A stage-by-stage record of how this project was actually built: what was
-created first, in what order, why each piece exists, and what tool built
-it. This is a working document — it gets a new entry each time a
-meaningful stage of the project is completed, so it should always reflect
-the real history in `git log`, not a cleaned-up retelling.
+created first, in what order, and why each piece exists. It gets a new
+entry each time a meaningful stage of the project is completed.
 
 ## How this project is being built
 
