@@ -9,10 +9,29 @@ import "@fontsource/ibm-plex-mono/latin-500.css";
 import "./globals.css";
 import { DISPLAY_KEY, applyDisplay } from "@/src/lib/display";
 
+const title = "Service desk: learn IT support by doing it";
+const description =
+  "Sit down at an IT analyst's computer. Answer calls, ask questions, use a terminal, a directory and remote access, and fix real problems with a guide beside you.";
+
 export const metadata: Metadata = {
-  title: "Service desk: learn IT support by doing it",
-  description:
-    "Sit down at an IT analyst's computer. Answer calls, ask questions, use a terminal, a directory and remote access, and fix real problems with a guide beside you.",
+  metadataBase: new URL("https://itil-service-desk.vercel.app"),
+  title,
+  description,
+  // The picture and text shown when someone shares a link to the site.
+  openGraph: {
+    type: "website",
+    title,
+    description,
+    images: [
+      {
+        url: "/share.png",
+        width: 1200,
+        height: 630,
+        alt: "Service desk simulator. Harper Nguyen is calling, over a monitoring screen where the CRM and payroll systems have problems.",
+      },
+    ],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 // Only the bare page lives here. The simulator (app/page.tsx) fills the
