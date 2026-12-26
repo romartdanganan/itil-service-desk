@@ -115,7 +115,7 @@ handles auth through the browser:
 4. Every future push to `main` auto-deploys — no separate deploy step
    needed after this one-time setup.
 
-**Live at: [itil-service-desk.vercel.app](https://itil-service-desk.vercel.app/)**
+**Live at: [service-desk-shift.vercel.app](https://service-desk-shift.vercel.app/)**
 
 Verified live, not just "the deploy succeeded": fetched the home page,
 `/incidents` (search), and `/incidents/new` and confirmed all three

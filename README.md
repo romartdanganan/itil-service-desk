@@ -1,10 +1,10 @@
 # Service Desk Shift
 
-**Live demo: [itil-service-desk.vercel.app](https://itil-service-desk.vercel.app/)**. No sign-in needed: pick a practice call or a person, and start.
+**Live demo: [service-desk-shift.vercel.app](https://service-desk-shift.vercel.app/)**. No sign-in needed: pick a practice call or a person, and start.
 
 Learn IT support by doing it. You sit down at an IT analyst's computer, the phone rings, and you work out what's wrong with tools that behave like the real ones, with a guide beside you that says what to do next and why.
 
-[![The simulator with an incoming call from Harper Nguyen, over a monitoring screen that shows two systems failing](https://romart-danganan.vercel.app/img/service-desk-call.webp)](https://itil-service-desk.vercel.app/)
+[![The simulator with an incoming call from Harper Nguyen, over a monitoring screen that shows two systems failing](https://romart-danganan.vercel.app/img/service-desk-call.webp)](https://service-desk-shift.vercel.app/)
 
 ## The simulator
 
@@ -76,7 +76,7 @@ To browse the database visually, run `npx prisma studio` and open the URL it pri
 
 ## Deployment
 
-Live at **[itil-service-desk.vercel.app](https://itil-service-desk.vercel.app/)** — deployed on **Vercel**, backed by **Prisma Postgres**. Requires `DATABASE_URL` and `SESSION_SECRET` set as environment variables in the Vercel project (a session secret shared with local dev would let anyone who's seen this repo's history forge a production login — use a separately-generated one for production), plus `GEMINI_API_KEY` for written-response grading to work on the live demo. See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for the full setup, including why SQLite (used earlier in development) doesn't work on a serverless host and a real cross-database bug the switch surfaced.
+Live at **[service-desk-shift.vercel.app](https://service-desk-shift.vercel.app/)** — deployed on **Vercel**, backed by **Prisma Postgres**. Requires `DATABASE_URL` and `SESSION_SECRET` set as environment variables in the Vercel project (a session secret shared with local dev would let anyone who's seen this repo's history forge a production login — use a separately-generated one for production), plus `GEMINI_API_KEY` for written-response grading to work on the live demo. See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for the full setup, including why SQLite (used earlier in development) doesn't work on a serverless host and a real cross-database bug the switch surfaced.
 
 ## Tests
 

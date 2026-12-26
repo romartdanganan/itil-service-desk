@@ -14,7 +14,7 @@ const description =
   "Sit down at an IT analyst's computer. Answer calls, ask questions, use a terminal, a directory and remote access, and fix real problems with a guide beside you.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://itil-service-desk.vercel.app"),
+  metadataBase: new URL("https://service-desk-shift.vercel.app"),
   title,
   description,
   // The picture and text shown when someone shares a link to the site.
