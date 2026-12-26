@@ -7,12 +7,13 @@ import type { State } from "./types";
 // refresh carries on where you left off and nothing is sent anywhere.
 
 const GAME_KEY = "desk-game-2";
+const PAUSED_KEY = "desk-paused";
 const SCORES_KEY = "desk-calls-solved";
 
 export type Scores = Record<string, "solved" | "clean">;
-type Snapshot = { game: State | null; scores: Scores };
+type Snapshot = { game: State | null; paused: State | null; scores: Scores };
 
-const EMPTY: Snapshot = { game: null, scores: {} };
+const EMPTY: Snapshot = { game: null, paused: null, scores: {} };
 let snapshot = EMPTY;
 let loaded = false;
 let timer: ReturnType<typeof setTimeout> | undefined;
@@ -47,7 +48,11 @@ function getSnapshot(): Snapshot {
   if (!loaded) {
     loaded = true;
     const game = read<State | null>(session, GAME_KEY, null);
-    snapshot = { game: game && { ...game, waiting: null }, scores: read<Scores>(local, SCORES_KEY, {}) };
+    snapshot = {
+      game: game && { ...game, waiting: null },
+      paused: read<State | null>(session, PAUSED_KEY, null),
+      scores: read<Scores>(local, SCORES_KEY, {}),
+    };
   }
   return snapshot;
 }
@@ -56,6 +61,20 @@ export function setGame(game: State | null) {
   clearTimeout(timer);
   publish({ ...snapshot, game });
   write(session, GAME_KEY, game);
+}
+
+/** Goes back to the start page and keeps the game, so it can be picked up again. */
+export function pauseGame() {
+  const paused = snapshot.game && { ...snapshot.game, waiting: null };
+  setGame(null);
+  publish({ ...snapshot, paused });
+  write(session, PAUSED_KEY, paused);
+}
+
+export function resumeGame() {
+  setGame(snapshot.paused);
+  publish({ ...snapshot, paused: null });
+  write(session, PAUSED_KEY, null);
 }
 
 /** Runs an engine function on a copy of the game, then shows the result. */

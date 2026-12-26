@@ -243,8 +243,20 @@
 }
 .sim .home-top {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
   margin-bottom: 1.5rem;
+}
+.sim .back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.sim .home-top .back {
+  font-size: 0.9375rem;
+}
+.sim .home-top .back:not(:hover) {
+  text-decoration: none;
 }
 .sim .home h1 {
   max-width: 12em;
@@ -1322,6 +1334,16 @@
   .sim .desktop:has(> .alex) {
     padding-bottom: 0;
   }
+  /* Stays in view, so the way back to the start page always does too. */
+  .sim .desktop > header {
+    position: sticky;
+    z-index: 15;
+    top: 0;
+    background: var(--background);
+  }
+  .sim .tool-head {
+    scroll-margin-top: 60px;
+  }
   .sim .desktop > header .who {
     display: none;
   }
@@ -1367,7 +1389,7 @@
   .sim .desktop > main > [aria-live] {
     position: sticky;
     z-index: 10;
-    top: 0;
+    top: 53px;
   }
   .sim .evidence {
     margin-top: 16px;

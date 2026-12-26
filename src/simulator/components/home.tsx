@@ -4,8 +4,9 @@ import Link from "next/link";
 import { DisplayMenu } from "@/src/components/display-menu";
 import { PRACTICE_CALLS } from "../data/practice-calls";
 import { newState } from "../engine";
-import { setGame, useSimulator } from "../store";
-import type { Role } from "../types";
+import { clock } from "../format";
+import { resumeGame, setGame, useSimulator } from "../store";
+import type { Role, State } from "../types";
 import { TEAM, ticketsFor } from "../world";
 
 const PEOPLE: { role: Role | "alex"; about: string }[] = [
@@ -16,12 +17,18 @@ const PEOPLE: { role: Role | "alex"; about: string }[] = [
   { role: "alex", about: "Not in IT. Report a problem, and see what it’s like to wait." },
 ];
 
+const nameOf = (role: State["role"]) =>
+  role === "calls" ? "Practice calls" : role === "alex" ? "Alex Rivera" : TEAM[role].name;
+
 export function Home() {
-  const { scores } = useSimulator();
+  const { scores, paused } = useSimulator();
   const solved = PRACTICE_CALLS.filter((call) => scores[call.id]).length;
   return (
     <main className="home">
       <div className="home-top">
+        <a href="https://romart-danganan.vercel.app/#projects" className="back">
+          ← Romart’s projects
+        </a>
         <DisplayMenu />
       </div>
       <h1>Sit down at an IT analyst’s computer.</h1>
@@ -29,6 +36,21 @@ export function Home() {
         The phone rings, tickets come in, and the tools are in front of you. Find out what’s wrong and fix it. A guide
         tells you what each tool is for, and what to do next.
       </p>
+
+      {paused && (
+        <>
+          <h2>Carry on</h2>
+          <ul className="people">
+            <li>
+              <button type="button" onClick={resumeGame}>
+                <b>{nameOf(paused.role)}</b>
+                <span>Pick up where you left off.</span>
+                <small>{clock(paused.now)}</small>
+              </button>
+            </li>
+          </ul>
+        </>
+      )}
 
       <h2>Start with one call</h2>
       <ul className="people">
@@ -48,7 +70,7 @@ export function Home() {
         {PEOPLE.map(({ role, about }) => (
           <li key={role}>
             <button type="button" onClick={() => setGame(newState(role))}>
-              <b>{role === "alex" ? "Alex Rivera" : TEAM[role].name}</b>
+              <b>{nameOf(role)}</b>
               <span>{about}</span>
               <small>{role === "alex" ? "Two problems" : `${ticketsFor(role).length} tickets`}</small>
             </button>

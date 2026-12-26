@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { DisplayMenu } from "@/src/components/display-menu";
 import { answer, callerExplains, currentStep, openTool } from "../engine";
 import { clock } from "../format";
-import { setGame, update, updateLater, useSimulator } from "../store";
+import { pauseGame, update, updateLater, useSimulator } from "../store";
 import type { State } from "../types";
 import { TEAM, TOOLS, getTicket, personById } from "../world";
 import { AlexDesk } from "./alex-desk";
@@ -52,6 +52,9 @@ function TopBar({ state }: ToolProps) {
           Skip to the open tool
         </a>
       )}
+      <button type="button" className="link back" onClick={pauseGame}>
+        ← Start page
+      </button>
       <b>Service desk</b>
       <span className="clock">
         {clock(state.now)}
@@ -59,9 +62,6 @@ function TopBar({ state }: ToolProps) {
       </span>
       <span className="soft who">{who}</span>
       <DisplayMenu />
-      <button type="button" className="link" onClick={() => setGame(null)}>
-        {state.role === "calls" ? "Leave" : "Switch person"}
-      </button>
     </header>
   );
 }

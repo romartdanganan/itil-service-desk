@@ -60,9 +60,6 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <Link href="/training" className={NAV_LINK_CLASS}>
         Quick quiz
       </Link>
-      <Link href="/" className={NAV_LINK_CLASS}>
-        Simulator
-      </Link>
       {activeUser && (
         <Link href="/inbox" className={`flex items-center gap-1.5 ${NAV_LINK_CLASS}`}>
           Inbox
@@ -108,9 +105,18 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           <input type="checkbox" id="nav-toggle" className="peer sr-only lg:hidden" />
 
           <div className="flex items-center justify-between gap-6 px-4 py-2.5 sm:px-6">
-            <Link href="/queue" className="text-[1.05rem] font-semibold text-black dark:text-zinc-50">
-              Service desk
-            </Link>
+            {/* The way out stays visible on phones, not inside the menu. */}
+            <div className="flex items-center gap-4">
+              <Link
+                href="/"
+                className="flex min-h-11 items-center whitespace-nowrap text-sm font-medium text-zinc-600 hover:underline dark:text-zinc-400"
+              >
+                ← Simulator
+              </Link>
+              <Link href="/queue" className="hidden text-[1.05rem] font-semibold text-black sm:block dark:text-zinc-50">
+                Service desk
+              </Link>
+            </div>
             <div className="ml-auto lg:order-last lg:ml-0">
               <DisplayMenu />
             </div>
@@ -137,6 +143,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           {/* Mobile dropdown, stacked, hidden until the checkbox above is
               checked. */}
           <div className="hidden flex-col items-start gap-1 border-t border-black/10 px-4 py-3 peer-checked:flex dark:border-white/10 lg:hidden">
+            <Link href="/queue" className={`sm:hidden ${NAV_LINK_CLASS}`}>
+              Ticket queue
+            </Link>
             {navLinks}
             <div className="mt-2 flex w-full items-center justify-between gap-4 border-t border-black/10 pt-3 dark:border-white/10 [&>span]:text-left">
               {accountBlock}
