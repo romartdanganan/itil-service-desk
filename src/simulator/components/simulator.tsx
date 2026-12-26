@@ -55,7 +55,7 @@ function TopBar({ state }: ToolProps) {
       <button type="button" className="link back" onClick={pauseGame}>
         ← Start page
       </button>
-      <b>Service desk</b>
+      <b>Service Desk Shift</b>
       <span className="clock">
         {clock(state.now)}
         {state.lastStep > 0 && <small key={state.now}> +{state.lastStep} min</small>}

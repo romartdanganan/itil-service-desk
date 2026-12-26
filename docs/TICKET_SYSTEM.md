@@ -2,7 +2,7 @@
 
 The detail behind the full ticket system at `/queue`, and a map of the code. For a quick overview, start with the [README](../README.md).
 
-## ITIL Framework Concepts Simulated
+## Service management ideas it covers
 
 - **Incident Management** — the lifecycle of an unplanned service interruption, from `NEW` → `IN_PROGRESS` → (`ON_HOLD`) → `RESOLVED` → `CLOSED`.
 - **Impact vs. Urgency vs. Priority** — Impact (how much of the business is affected) and Urgency (how fast it needs fixing) are captured independently and combined via a priority matrix to derive Priority (P1–P4). See `src/types/itil.ts`.
@@ -18,7 +18,7 @@ The detail behind the full ticket system at `/queue`, and a map of the code. For
 - **Simulated incoming tickets** — a real support queue never sits empty; without something refilling it, a practice queue does. Any agent or manager can click **"Simulate new tickets arriving"** to inject a fresh batch of realistic tickets (`src/data/incident-templates.ts`, 18 templates across every category), each attributed to one of a small pool of fictional employees (`src/data/npc-employees.ts`) rather than the same one repeated name. New tickets always start at the L1 tier — matching real ITIL, and matching how they'd need to actually be escalated up by hand to reach L2/L3, not pre-placed there.
 - **In-app guidance, not just docs** — each dashboard (customer, agent, manager) opens with a plain-language explanation of what that role is for and what to do next, with ITSM terms defined inline rather than assumed. The goal is that someone with zero prior ITSM vocabulary can open the app and understand what they're looking at without reading external documentation first.
 
-This project builds one ITIL process completely before expanding to the next; five processes are now built (Incident, Problem, Change, Service Request, Knowledge Management).
+This project builds one process completely before expanding to the next; five processes are now built (Incident, Problem, Change, Service Request, Knowledge Management).
 
 ## Problem Management
 
@@ -56,7 +56,7 @@ This project builds one ITIL process completely before expanding to the next; fi
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS
 - **Database:** PostgreSQL (Prisma Postgres), accessed through **Prisma ORM** (v7, driver-adapter based)
-- **Domain logic:** Strongly-typed ITIL rules in `src/types/itil.ts` (priority matrix, SLA policy), kept separate from the database schema
+- **Domain logic:** Strongly-typed rules in `src/types/itil.ts` (priority matrix, SLA policy), kept separate from the database schema
 
 ## Project Architecture / Directory Map
 
@@ -169,6 +169,6 @@ src/
     incident-templates.ts           # "Incoming tickets" content bank — realistic titles/descriptions
     npc-employees.ts                # Fictional employee pool generated tickets are attributed to
     service-request-catalog.ts      # Common named requests, each pre-classified standard vs. needs-approval
-  types/itil.ts                    # ITIL business rules: impact/urgency -> priority matrix, SLA targets,
+  types/itil.ts                    # Business rules: impact/urgency -> priority matrix, SLA targets,
                                      # escalation-tier logic, role/label lookups
 ```

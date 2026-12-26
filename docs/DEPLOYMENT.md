@@ -97,7 +97,7 @@ CLI token needed from anyone else, since Vercel's GitHub integration
 handles auth through the browser:
 
 1. Sign in to Vercel, click **Add New → Project**, and import
-   `romartdanganan/itil-service-desk` from GitHub. Vercel auto-detects
+   `romartdanganan/service-desk-shift` from GitHub. Vercel auto-detects
    Next.js and fills in the build settings — nothing to change there.
 2. In the project's **Environment Variables** settings, add
    `DATABASE_URL` with the same Prisma Postgres connection string from

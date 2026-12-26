@@ -53,7 +53,7 @@ export default async function LoginPage() {
           <p className="max-w-[46ch] text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
             Log incidents, work a tiered queue against real SLA clocks,
             escalate what you can&apos;t fix, and take graded practice calls.
-            Built on the ITIL processes real IT teams use.
+            Built on the processes real IT teams use.
           </p>
           <p className="rounded-md bg-blue-50 px-4 py-3 text-sm leading-relaxed text-blue-900 dark:bg-blue-950/60 dark:text-blue-100">
             New to IT support? Start with the{" "}

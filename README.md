@@ -1,4 +1,4 @@
-# Service desk simulator
+# Service Desk Shift
 
 **Live demo: [itil-service-desk.vercel.app](https://itil-service-desk.vercel.app/)**. No sign-in needed: pick a practice call or a person, and start.
 
@@ -34,9 +34,9 @@ It runs entirely in the browser. A ticket is plain data (`src/simulator/data/`) 
 
 ## The full ticket system
 
-At `/queue` is the multi-user system the simulator grew out of: a real ITIL workflow with logging, priorities, SLA tracking and L1/L2/L3 escalation, on a relational database. Sign in with one click as any role. (Every demo account uses the password `password123`, shown on the login page itself.)
+At `/queue` is the multi-user system the simulator grew out of: a realistic workflow with logging, priorities, SLA tracking and L1/L2/L3 escalation, on a relational database. Sign in with one click as any role. (Every demo account uses the password `password123`, shown on the login page itself.)
 
-It covers five ITIL processes: incidents, problems, changes, service requests and a knowledge base, plus a manager's reports page. **[How the ticket system works](docs/TICKET_SYSTEM.md)** has the detail and a map of the code, and the **[build log](docs/BUILD_LOG.md)** shows how it was built, stage by stage.
+It covers five common IT service management processes: incidents, problems, changes, service requests and a knowledge base, plus a manager's reports page. **[How the ticket system works](docs/TICKET_SYSTEM.md)** has the detail and a map of the code, and the **[build log](docs/BUILD_LOG.md)** shows how it was built, stage by stage.
 
 ## Built with
 
@@ -48,8 +48,8 @@ Requirements: Node.js (v20+ recommended) and a PostgreSQL database — see [`doc
 
 ```bash
 # 1. Clone the repo
-git clone https://github.com/romartdanganan/itil-service-desk.git
-cd itil-service-desk
+git clone https://github.com/romartdanganan/service-desk-shift.git
+cd service-desk-shift
 
 # 2. Install dependencies (this also runs `prisma generate` via postinstall)
 npm install
@@ -80,7 +80,7 @@ Live at **[itil-service-desk.vercel.app](https://itil-service-desk.vercel.app/)*
 
 ## Tests
 
-The ITIL business rules (`src/types/itil.ts`) — the priority matrix, SLA windows, escalation-tier logic, and SLA risk classification — have a unit test suite in `src/types/itil.test.ts`, run with [Vitest](https://vitest.dev):
+The business rules (`src/types/itil.ts`) — the priority matrix, SLA windows, escalation-tier logic, and SLA risk classification — have a unit test suite in `src/types/itil.test.ts`, run with [Vitest](https://vitest.dev):
 
 ```bash
 npm test          # run once
@@ -88,3 +88,7 @@ npm run test:watch # re-run on file changes
 ```
 
 Workflow behavior (take/escalate/resolve/close, role visibility, tier routing) is currently verified manually against the real dev database rather than with automated integration tests — see the testing notes in `docs/BUILD_LOG.md` for how each feature was checked.
+
+## A note on ITIL
+
+The processes follow ideas described in ITIL, which is a registered trade mark of the PeopleCert group. This is a personal learning project. It is not affiliated with, endorsed by or accredited by PeopleCert.

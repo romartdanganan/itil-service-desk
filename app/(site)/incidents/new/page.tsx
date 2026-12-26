@@ -148,7 +148,7 @@ export default async function NewIncidentPage() {
 
         <p className="text-xs text-zinc-500 dark:text-zinc-400">
           Priority and SLA deadlines are calculated automatically from
-          Impact and Urgency once you submit — that&apos;s the ITIL
+          Impact and Urgency once you submit — that&apos;s a
           priority matrix, not a field you pick directly.
         </p>
 
