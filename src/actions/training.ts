@@ -43,7 +43,7 @@ export async function submitTrainingAnswer(formData: FormData) {
       userId: activeUser.id,
       scenarioId,
       choiceId,
-      // Denormalized at attempt time — see the schema comment on
+      // Denormalised at attempt time — see the schema comment on
       // TrainingAttempt for why this isn't just read live off the choice.
       wasCorrect: choice.isCorrect,
     },

@@ -558,7 +558,7 @@ export default async function IncidentDetailPage({
                   <span>
                     {activity.actor.name} · {activity.type.replace("_", " ")}
                   </span>
-                  <span>{activity.createdAt.toLocaleString()}</span>
+                  <span>{activity.createdAt.toLocaleString("en-NZ")}</span>
                 </div>
                 <p className="mt-1 text-black dark:text-zinc-50">{activity.message}</p>
               </li>

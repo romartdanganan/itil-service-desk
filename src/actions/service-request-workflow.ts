@@ -135,7 +135,7 @@ export async function rejectServiceRequest(formData: FormData) {
 }
 
 /**
- * Take a request into the fulfillment queue: an agent or manager assigns
+ * Take a request into the fulfilment queue: an agent or manager assigns
  * it to themselves. Requires SUBMITTED (a STANDARD request, never needed
  * approval) or APPROVED (an APPROVAL_REQUIRED request that already
  * cleared approval), never PENDING_APPROVAL, an agent can't start
@@ -237,10 +237,10 @@ export async function fulfillServiceRequest(formData: FormData) {
   const fulfillmentNotes = formData.get("fulfillmentNotes");
 
   if (!isAgentRole(activeUser.role)) {
-    throw new Error("Only agents and managers can fulfill a service request.");
+    throw new Error("Only agents and managers can fulfil a service request.");
   }
   if (typeof fulfillmentNotes !== "string" || fulfillmentNotes.trim().length === 0) {
-    throw new Error("Fulfillment notes are required.");
+    throw new Error("Fulfilment notes are required.");
   }
 
   const serviceRequest = await loadServiceRequest(requestId);

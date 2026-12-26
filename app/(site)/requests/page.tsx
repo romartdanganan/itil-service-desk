@@ -112,7 +112,7 @@ export default async function ServiceRequestsPage({
           access to a folder. Pick one of the common requests below to get
           started with the details already filled in, or log something
           else. Some requests are <strong>pre-approved</strong> and go
-          straight to the fulfillment queue; others{" "}
+          straight to the fulfilment queue; others{" "}
           <strong>need a manager&apos;s sign-off</strong> first, that&apos;s
           decided by what you&apos;re asking for, not something you choose
           yourself.

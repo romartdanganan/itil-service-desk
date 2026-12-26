@@ -87,7 +87,7 @@ npm test          # run once
 npm run test:watch # re-run on file changes
 ```
 
-Workflow behavior (take/escalate/resolve/close, role visibility, tier routing) is currently verified manually against the real dev database rather than with automated integration tests — see the testing notes in `docs/BUILD_LOG.md` for how each feature was checked.
+Workflow behaviour (take/escalate/resolve/close, role visibility, tier routing) is currently verified manually against the real dev database rather than with automated integration tests — see the testing notes in `docs/BUILD_LOG.md` for how each feature was checked.
 
 ## A note on ITIL
 

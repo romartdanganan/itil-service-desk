@@ -85,7 +85,7 @@ export default async function ProblemsPage({
           A <strong>Problem</strong> investigates why something keeps
           happening, not just fixes it once. Flag a recurring or serious
           incident as a new problem from its own page (or link it here if
-          one&apos;s already being tracked), then work it toward a root
+          one&apos;s already being tracked), then work it towards a root
           cause. Found a workaround before the full fix exists? Record
           it, that&apos;s what makes this a <strong>Known Error</strong>,
           and it shows up automatically on every incident linked to it,

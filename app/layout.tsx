@@ -41,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // The script below sets the theme on <html> before React starts, so
     // React is told to expect attributes it didn't render.
-    <html lang="en" className="h-full antialiased" data-theme="light" suppressHydrationWarning>
+    <html lang="en-NZ" className="h-full antialiased" data-theme="light" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: `(${applyDisplay})(${JSON.stringify(DISPLAY_KEY)})` }} />
       </head>

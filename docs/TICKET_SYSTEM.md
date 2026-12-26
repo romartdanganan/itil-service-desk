@@ -30,7 +30,7 @@ This project builds one process completely before expanding to the next; five pr
 
 ## Service Request Management
 
-`/requests` is customer-facing, same as Incident, unlike Problem/Change: anyone can ask IT for something routine, a password reset, a new laptop, access to a shared folder, without anything actually being broken. That distinction from Incident Management is the point of this process existing at all. A small catalog of common, named requests (`src/data/service-request-catalog.ts`) pre-fills the form with the right category and approval requirement already decided, or describe something outside the catalog and it defaults to needing sign-off, since only pre-approved, standard asks skip that step. `STANDARD` requests (a password reset, a routine software install) go straight from `SUBMITTED` to the shared fulfillment queue; `APPROVAL_REQUIRED` requests (new hardware, non-standard access) sit in `PENDING_APPROVAL` until a manager approves or rejects them, a real third variant of "does this need sign-off" alongside Incident's tiered escalation and Change's Standard/Normal/Emergency split. No L1/L2/L3 ladder here on purpose: real service desks fulfill routine requests directly rather than escalating them through the same skill tiers used for troubleshooting an actual fault. See `ServiceRequest` / `ServiceRequestActivity` in `prisma/schema.prisma` and `src/actions/service-request-workflow.ts` for the lifecycle logic.
+`/requests` is customer-facing, same as Incident, unlike Problem/Change: anyone can ask IT for something routine, a password reset, a new laptop, access to a shared folder, without anything actually being broken. That distinction from Incident Management is the point of this process existing at all. A small catalogue of common, named requests (`src/data/service-request-catalog.ts`) pre-fills the form with the right category and approval requirement already decided, or describe something outside the catalogue and it defaults to needing sign-off, since only pre-approved, standard asks skip that step. `STANDARD` requests (a password reset, a routine software install) go straight from `SUBMITTED` to the shared fulfilment queue; `APPROVAL_REQUIRED` requests (new hardware, non-standard access) sit in `PENDING_APPROVAL` until a manager approves or rejects them, a real third variant of "does this need sign-off" alongside Incident's tiered escalation and Change's Standard/Normal/Emergency split. No L1/L2/L3 ladder here on purpose: real service desks fulfil routine requests directly rather than escalating them through the same skill tiers used for troubleshooting an actual fault. See `ServiceRequest` / `ServiceRequestActivity` in `prisma/schema.prisma` and `src/actions/service-request-workflow.ts` for the lifecycle logic.
 
 ## Knowledge Management
 
@@ -48,7 +48,7 @@ This project builds one process completely before expanding to the next; five pr
 
 ## Reports
 
-`/reports` is manager-only, and unlike everywhere else in the app, it isn't hands-on ticket work: it's the analytics/leadership side of the job, watching SLA compliance, spotting where the backlog is piling up, and reporting on how the desk is doing overall. Every number is computed live from the same Incident/Problem/Change/Service Request/Knowledge Base data the rest of the app already generates, no separate mock dataset: SLA compliance overall and broken down by priority, average resolution time by priority, ticket volume by category, current unclaimed backlog by support tier, the escalation rate (what share of tickets an L1 agent couldn't resolve alone), and a summary row across the other four processes (active Known Errors, change success rate, requests awaiting approval, average request fulfillment time, published/draft knowledge base articles). Rendered as plain server-side percentage-width bars, no charting library and no client JavaScript, consistent with the rest of the app. See `app/(site)/reports/page.tsx` and `src/components/bar-chart.tsx`.
+`/reports` is manager-only, and unlike everywhere else in the app, it isn't hands-on ticket work: it's the analytics/leadership side of the job, watching SLA compliance, spotting where the backlog is piling up, and reporting on how the desk is doing overall. Every number is computed live from the same Incident/Problem/Change/Service Request/Knowledge Base data the rest of the app already generates, no separate mock dataset: SLA compliance overall and broken down by priority, average resolution time by priority, ticket volume by category, current unclaimed backlog by support tier, the escalation rate (what share of tickets an L1 agent couldn't resolve alone), and a summary row across the other four processes (active Known Errors, change success rate, requests awaiting approval, average request fulfilment time, published/draft knowledge base articles). Rendered as plain server-side percentage-width bars, no charting library and no client JavaScript, consistent with the rest of the app. See `app/(site)/reports/page.tsx` and `src/components/bar-chart.tsx`.
 
 ## Tech Stack
 
@@ -84,9 +84,9 @@ app/(site)/                 # The full ticket system. The folder name isn't part
     new/page.tsx                 # "Log a new change" form, optionally pre-filled from a source problem
     [id]/page.tsx                 # Change detail page, lifecycle actions, activity timeline
   requests/                     # Customer-facing, same as incidents/
-    page.tsx                    # Catalog + search/browse, plus "awaiting approval"/"unclaimed queue"
-    new/page.tsx                 # "Log a new request" form, pre-filled from a catalog item via ?catalog=
-    [id]/page.tsx                 # Request detail page, approval/fulfillment actions, activity timeline
+    page.tsx                    # Catalogue + search/browse, plus "awaiting approval"/"unclaimed queue"
+    new/page.tsx                 # "Log a new request" form, pre-filled from a catalogue item via ?catalog=
+    [id]/page.tsx                 # Request detail page, approval/fulfilment actions, activity timeline
   knowledge-base/                # Agent/manager only, never customer-facing
     page.tsx                    # Search/browse every article, plus a "drafts awaiting publish" queue
     new/page.tsx                 # "Write a knowledge base article" form, optionally pre-filled from a problem
@@ -142,9 +142,9 @@ src/
     changes.ts                    # Server Action: raise a new change (optionally from a source problem)
     change-workflow.ts             # Server Actions for the change lifecycle: approve, reject, start,
                                      # complete, fail, close, comment
-    service-requests.ts            # Server Action: submit a new service request (from the catalog or custom)
+    service-requests.ts            # Server Action: submit a new service request (from the catalogue or custom)
     service-request-workflow.ts     # Server Actions for the request lifecycle: approve, reject, take,
-                                     # reassign, fulfill, close, cancel, comment
+                                     # reassign, fulfil, close, cancel, comment
     knowledge.ts                   # Server Actions: author a new article (optionally from a source problem),
                                      # link a published article to an incident
     knowledge-workflow.ts           # Server Actions for the article lifecycle: publish, retire, edit content

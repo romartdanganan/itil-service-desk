@@ -43,7 +43,7 @@ export function ChangeListItem({ change }: { change: ChangeRow }) {
       flags={<Flag tone={STATUS_TONE[change.status]}>{humanizeStatus(change.status)}</Flag>}
       details={[
         ["Requested by", change.requestedBy.name],
-        ["Planned", change.plannedStart.toLocaleDateString()],
+        ["Planned", change.plannedStart.toLocaleDateString("en-NZ")],
       ]}
     />
   );

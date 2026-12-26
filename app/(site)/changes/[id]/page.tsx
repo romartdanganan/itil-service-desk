@@ -150,7 +150,7 @@ export default async function ChangeDetailPage({
             <div>
               <dt className="text-zinc-500">Planned window</dt>
               <dd className="text-black dark:text-zinc-50">
-                {change.plannedStart.toLocaleString()} to {change.plannedEnd.toLocaleString()}
+                {change.plannedStart.toLocaleString("en-NZ")} to {change.plannedEnd.toLocaleString("en-NZ")}
               </dd>
             </div>
             <div>
@@ -411,7 +411,7 @@ export default async function ChangeDetailPage({
                   <span>
                     {activity.actor.name}, {activity.type.replace("_", " ")}
                   </span>
-                  <span>{activity.createdAt.toLocaleString()}</span>
+                  <span>{activity.createdAt.toLocaleString("en-NZ")}</span>
                 </div>
                 <p className="mt-1 text-black dark:text-zinc-50">{activity.message}</p>
               </li>

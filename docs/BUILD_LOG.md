@@ -31,9 +31,9 @@ learning-speed vs. completeness vs. resume-polish tradeoff:
 - **Data layer:** a real database (SQLite) through a real ORM (Prisma)
   from day one — not in-memory/mock data — so there'd be no "throwaway
   prototype" phase to redo later, and so the project demonstrates real
-  data-modeling skill.
+  data-modelling skill.
 - **Feature scope:** build **Incident Management only**, but build it
-  *completely*, end-to-end (log → categorize/prioritize → assign to
+  *completely*, end-to-end (log → categorise/prioritise → assign to
   L1/L2/L3 → SLA timer → resolve → close) rather than sketching three
   ITIL processes (Incident, Problem, Change) shallowly. Problem
   Management and Change Management are deliberately v2, not started.
@@ -330,7 +330,7 @@ about whether the next change quietly breaks it. Added
 window calculation per priority, the escalation chain (including the
 "nowhere left to escalate past L3" edge case), and the SLA risk
 boundaries introduced in Stage 14 (the exact 20%-remaining cutoff,
-formalized as a permanent regression test instead of a one-off manual
+formalised as a permanent regression test instead of a one-off manual
 check).
 
 These functions were the right place to start unit testing: no database,
@@ -353,7 +353,7 @@ and run," but incompatible with deploying to a serverless host like
 Vercel, whose filesystem is ephemeral at runtime. Rather than host
 somewhere with a persistent disk and keep SQLite, switched the database
 to **Prisma Postgres** — the more defensible "real production database"
-answer, and one that pairs with **Vercel**, the most recognizable host
+answer, and one that pairs with **Vercel**, the most recognisable host
 for a Next.js portfolio project. Full detail is in the new
 `docs/DEPLOYMENT.md`, which is being kept as a living document the same
 way `BUILD_LOG.md` is.
@@ -375,7 +375,7 @@ searched with matching case, so it looked correct. PostgreSQL's `LIKE`
 is case-sensitive by default; the identical query with different casing
 (`"DRIVE"` vs. `"drive"`) silently returned zero results once the
 database switched. Caught by deliberately testing a mixed-case search
-against the new database rather than assuming SQLite behavior would
+against the new database rather than assuming SQLite behaviour would
 carry over, and fixed with Prisma's `mode: "insensitive"` on the search
 filter. This is a good example of something a type-checker and a green
 test suite both miss — it's a runtime provider default, not a type — and
@@ -405,7 +405,7 @@ all three return `200`, with the home page rendering real data from the
 production Postgres database (a seeded incident title appearing in the
 response), not a stale or cached build.
 
-## Stage 19 — Training Simulator: "calls" to practice on
+## Stage 19 — Training Simulator: "calls" to practise on
 
 A different kind of feature than everything before it: not another piece
 of the Incident Management lifecycle, but a practice mode requested
@@ -523,7 +523,7 @@ backdoor. `isDemoAccount` on `User` is what scopes this list to exactly
 those 5 seeded rows and never to a real self-registered customer's
 account, however many sign up over time.
 
-**Realistic role modeling:** self-registration (`/signup`) always
+**Realistic role modelling:** self-registration (`/signup`) always
 creates a `CUSTOMER` account — there's no role field on the form to
 trust in the first place, matching how a real IT department provisions
 agent/manager accounts internally rather than letting anyone self-serve
@@ -563,16 +563,16 @@ any other field a crafted request might include.
 ## Stage 21 — Simulated email notifications (`/inbox`)
 
 The user's steer for this stage was explicit: keep the app feeling like
-an actual IT job to practice against, and specifically called out
+an actual IT job to practise against, and specifically called out
 "emails" as part of what a real service desk realistically has. No real
 email provider was set up (out of scope for a portfolio demo, and a real
 cost/account dependency like the Postgres/Vercel steps earlier), so this
-models the same behavior as an in-app "inbox" — the message content a
+models the same behaviour as an in-app "inbox" — the message content a
 real deployment would have emailed, without anything actually leaving
 the app.
 
 **New model:** `Notification` — `recipientId`, an optional `incidentId`
-link, `subject`/`body` (denormalized as plain text rather than composed
+link, `subject`/`body` (denormalised as plain text rather than composed
 from `IncidentActivity` at read time, since a notification is a
 point-in-time message that shouldn't reword itself if the ticket's title
 changes later), and a `read` flag.
@@ -612,7 +612,7 @@ end-to-end script: created a fresh, never-responded-to test incident and
 drove it through take → escalate → reassign → comment → resolve → close,
 confirming the requester received exactly 4 notifications (first
 response, escalation, resolution, closure — correctly *not* re-notified
-on the second reassignment, since they'd already gotten a first-response
+on the second reassignment, since they'd already got a first-response
 notification) and the reassigned agent received exactly 2 (assignment,
 comment). Then checked the actual `/inbox` page and header badge via a
 minted session cookie: badge showed "2" before viewing, notifications
@@ -637,9 +637,9 @@ one teaches a distinct lesson the first 6 didn't already cover:
   asking for finance-drive access directly, manager conveniently
   unavailable — route through actual approval regardless of how
   reasonable the ask sounds, since that's exactly the pressure a real
-  unauthorized-access attempt would also use).
+  unauthorised-access attempt would also use).
 - **Recovery over disabling security** (a lost authenticator app —
-  recovery codes and re-enrollment, not turning off two-factor to solve
+  recovery codes and re-enrolment, not turning off two-factor to solve
   one login).
 - **Authority pressure doesn't override policy** (a VP demanding a
   same-day admin-rights exception) — the strongest scenario of the
@@ -730,7 +730,7 @@ job actually has. Investigating the live database confirmed this
 directly: several tickets titled literally `"asd"` (clearly
 form-testing, not real practice content), and every other real ticket
 sitting unassigned in the **L1** queue specifically — which is *correct*
-ITIL behavior (every new ticket starts at L1), but meant an L2 or L3
+ITIL behaviour (every new ticket starts at L1), but meant an L2 or L3
 agent logging in found a genuinely empty dashboard, because nothing had
 ever been escalated up to them.
 
@@ -956,7 +956,7 @@ worth keeping separate for now.
 picked, `gemini-2.5-flash`, returned a 404 the moment this was tested
 against a real key, `models/gemini-2.5-flash is no longer available to
 new users`. Listing available models against the actual key showed it
-still exists in the catalog but genuinely is not callable for a new
+still exists in the catalogue but genuinely is not callable for a new
 account, an easy trap for anyone copying an older tutorial. Switched to
 `gemini-3.6-flash`, the exact model the error message pointed at, and
 confirmed it works.
@@ -996,7 +996,7 @@ its own governed process before it happens. Without Change Management,
 "resolve the problem" was the end of the simulated story. Now it can
 lead somewhere.
 
-**Three change types, genuinely different behavior, not just a label.**
+**Three change types, genuinely different behaviour, not just a label.**
 `STANDARD` changes are routine and pre-approved by definition, so they
 start already `APPROVED`, no manager action needed. `NORMAL` changes
 start `REQUESTED` and always wait for a manager's decision before they
@@ -1268,7 +1268,7 @@ down" incident, taken by an agent, given a recorded workaround, so its
 status is `KNOWN_ERROR`) and a Change (`CHG000001`, sourced from that
 same Problem, requested, approved, implemented, and completed), each
 with a proper activity trail so the history reads like something that
-actually happened rather than a row that materialized fully formed.
+actually happened rather than a row that materialised fully formed.
 Also added a one-paragraph explainer box to both `/problems` and
 `/changes`, matching the style already used on the home dashboard,
 since both pages previously assumed the visitor already knew what a
@@ -1277,7 +1277,7 @@ Problem or a Change was for.
 **The login page pointed nowhere in particular.** A first-time visitor
 lands on `/login` and sees five demo accounts with no indication of
 which one to start with or why. Added a short paragraph pointing
-new visitors toward two concrete starting points: Training, for
+new visitors towards two concrete starting points: Training, for
 graded practice calls, or signing in as the Customer to log a real
 problem and then switching to the L1 Agent to work that same ticket
 themselves.
@@ -1314,9 +1314,9 @@ agents and managers see everything) rather than three separate rendered
 views, the same shape `app/incidents/page.tsx` already established for
 its own search page.
 
-**A small service catalog, not a blank form by default.** Real ITIL
-service catalogs list a fixed menu of things IT already knows how to
-fulfill, each with its terms already decided. `src/data/service-request-
+**A small service catalogue, not a blank form by default.** Real ITIL
+service catalogues list a fixed menu of things IT already knows how to
+fulfil, each with its terms already decided. `src/data/service-request-
 catalog.ts` holds eight of these (password reset, VPN access, a new
 starter's laptop, and so on), each pre-classified as either
 **pre-approved** or **needs a manager's sign-off**, the actual ITIL
@@ -1324,43 +1324,43 @@ distinction this feature exists to teach. Picking one from `/requests`
 pre-fills the form via a plain `?catalog=slug` query param, the same
 server-rendered pre-fill pattern already used for "raise a problem from
 this incident" and "raise a change from this problem", no client-side
-JavaScript involved. Describing something outside the catalog is still
+JavaScript involved. Describing something outside the catalogue is still
 allowed, but defaults to needing approval, since only a pre-approved,
 named ask gets to skip that step.
 
 **A third variant of "does this need sign-off first."** Incident has
 tiered escalation. Change has Standard/Normal/Emergency. Service Request
 adds a third shape of the same underlying ITIL question: `STANDARD`
-requests go straight from `SUBMITTED` to the shared fulfillment queue;
+requests go straight from `SUBMITTED` to the shared fulfilment queue;
 `APPROVAL_REQUIRED` requests sit in `PENDING_APPROVAL` until a manager
 decides. Deliberately no emergency-request equivalent, by ITIL
 definition a request is never urgent break/fix work, that's what
 Incident is for. Also deliberately no L1/L2/L3 tier ladder: real service
-desks fulfill routine requests directly rather than escalating them
+desks fulfil routine requests directly rather than escalating them
 through the same skill tiers used for troubleshooting an actual fault,
 the same reasoning Problem's single nullable owner already uses instead
 of duplicating Incident's ladder.
 
 Seeded two worked examples the same way Problem/Change got theirs last
 stage, rather than shipping this feature with an empty list again: one
-`STANDARD` request walked all the way through submit → take → fulfill →
+`STANDARD` request walked all the way through submit → take → fulfil →
 close, and one `APPROVAL_REQUIRED` request left sitting in
 `PENDING_APPROVAL`, so a fresh Manager sign-in sees a real "Awaiting
 approval" queue on day one, not an empty one.
 
 Verified end-to-end with Playwright across three personas in the same
-browser context (a customer submitting both a catalog and a custom
+browser context (a customer submitting both a catalogue and a custom
 request, a manager approving one and seeing the seeded one waiting, an
 agent taking and fulfilling one, the customer closing it) plus a second,
 separate context confirming per-visitor sandboxing holds for this new
 model too: a stranger signing into the same shared Customer account
 can't see the first visitor's private request in their list, and
-guessing its URL directly 404s, while the seeded baseline catalog and
+guessing its URL directly 404s, while the seeded baseline catalogue and
 examples stay visible to both. Two false negatives during this pass
 turned out to be the test script's own fault, not the app's: waiting for
 literal text "APPROVED"/"FULFILLED" resolved instantly because that
 exact substring already existed elsewhere on the page before the click
-(the approval panel's own "pre-approved catalog" explainer copy, and the
+(the approval panel's own "pre-approved catalogue" explainer copy, and the
 "Mark fulfilled" button's own label), fixed by waiting for something
 that actually only appears after the real state change instead.
 
@@ -1409,7 +1409,7 @@ replies too harshly for being brief.
 **New content:** three email scenarios (a shared-drive cleanup, a
 phishing report, a new starter's missing onboarding software) and three
 chat scenarios (a time-pressured outage right before a call, a
-mid-meeting screen-share fix, and a chat-flavored parallel to the
+mid-meeting screen-share fix, and a chat-flavoured parallel to the
 existing phone VP-pressure scenario: a casual "just turn off MFA for
 today, I promise I'll turn it back on" request, the exact shape real
 social engineering takes). 12 scenarios becomes 18. Each new scenario
@@ -1462,7 +1462,7 @@ L1, or stuck further up the chain. Escalation rate, what share of
 tickets L1 genuinely couldn't resolve alone, a real signal about triage
 quality, not just volume. And a lighter summary row across the other
 three processes: active Known Errors, the change success rate, requests
-still waiting on approval, average request fulfillment time.
+still waiting on approval, average request fulfilment time.
 
 **No charting library.** Every bar is a plain, server-rendered
 percentage-width div (`src/components/bar-chart.tsx`), the same "HTML

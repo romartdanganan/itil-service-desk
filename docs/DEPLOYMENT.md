@@ -21,7 +21,7 @@ the second path — **Prisma Postgres + Vercel** — for two reasons:
    run this in production as-is" in an interview. Postgres is the
    database a real team would actually deploy.
 2. **Vercel is what most people who look at a Next.js portfolio project
-   will recognize.** A live URL beats "clone and run `npm install`."
+   will recognise.** A live URL beats "clone and run `npm install`."
 
 ## Stage D1 — Provisioning Prisma Postgres
 
@@ -75,7 +75,7 @@ just a config toggle — six things had to change together:
    Prisma's `mode: "insensitive"` to all three search fields
    (`ticketNumber`, `title`, `description`). This is exactly the kind of
    bug that a type-checker or a green test suite doesn't catch — provider
-   defaults are a runtime behavior, not a type — which is why it was
+   defaults are a runtime behaviour, not a type — which is why it was
    worth actually running the search feature against the real new
    database with a deliberately-mismatched-case query rather than
    assuming "it worked on SQLite, it'll work on Postgres."

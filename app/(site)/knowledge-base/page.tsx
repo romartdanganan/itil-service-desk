@@ -18,7 +18,7 @@ function firstValue(value: string | string[] | undefined): string | undefined {
 // Browse/search every knowledge base article, agent/manager only, never
 // customer-facing, same reasoning as /problems: this is internal
 // reference material for whoever's actually working a ticket, not a
-// public help center.
+// public help centre.
 export default async function KnowledgeBasePage({
   searchParams,
 }: {

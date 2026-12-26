@@ -63,7 +63,7 @@ export default async function InboxPage() {
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 text-xs text-zinc-500">
-                    <span>{notification.createdAt.toLocaleString()}</span>
+                    <span>{notification.createdAt.toLocaleString("en-NZ")}</span>
                     {wasUnread && (
                       <span className="rounded-full bg-blue-100 px-2 py-0.5 text-blue-800 dark:bg-blue-950 dark:text-blue-300">
                         New

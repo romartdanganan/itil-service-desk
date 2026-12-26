@@ -286,7 +286,7 @@ async function main() {
         serviceRequestId: passwordReset.id,
         actorId: customer.id,
         type: "SUBMITTED",
-        message: `${customer.name} submitted this request. Pre-approved, ready for fulfillment.`,
+        message: `${customer.name} submitted this request. Pre-approved, ready for fulfilment.`,
       },
       {
         serviceRequestId: passwordReset.id,

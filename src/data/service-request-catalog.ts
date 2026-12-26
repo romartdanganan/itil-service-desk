@@ -1,5 +1,5 @@
 // Service Request Management's catalog: a small set of routine, named
-// asks, the ITIL "service catalog" idea, each pre-classified as either
+// asks, the ITIL "service catalogue" idea, each pre-classified as either
 // pre-approved (STANDARD) or needing a manager's sign-off first
 // (APPROVAL_REQUIRED, see ServiceRequestType in prisma/schema.prisma).
 // Picking one from /requests pre-fills the new-request form via a plain
@@ -47,8 +47,8 @@ export const SERVICE_REQUEST_CATALOG: ServiceRequestCatalogItem[] = [
   },
   {
     slug: "software-license",
-    title: "Software license renewal",
-    description: "My license for the following software is expiring and needs renewing: ",
+    title: "Software licence renewal",
+    description: "My licence for the following software is expiring and needs renewing: ",
     category: "SOFTWARE",
     requestType: "STANDARD",
     typicalFulfillmentDays: 3,

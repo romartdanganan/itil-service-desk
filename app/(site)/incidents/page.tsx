@@ -20,7 +20,7 @@ function firstValue(value: string | string[] | undefined): string | undefined {
 // Browse/search every incident the current role is allowed to see —
 // unlike the home page (your personal "my work" dashboard), this page
 // answers "does a ticket matching X exist at all", which a service desk
-// tool needs just as much as a personalized queue.
+// tool needs just as much as a personalised queue.
 export default async function SearchIncidentsPage({
   searchParams,
 }: {

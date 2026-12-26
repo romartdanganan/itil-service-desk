@@ -34,12 +34,12 @@ export default async function NewServiceRequestPage({
         <p className="mt-2 rounded-md bg-blue-50 px-4 py-3 text-sm leading-relaxed text-blue-900 dark:bg-blue-950/60 dark:text-blue-100">
           {catalogItem ? (
             <>
-              This is a standard, named request from IT&apos;s catalog, so
+              This is a standard, named request from IT&apos;s catalogue, so
               its category and approval requirement are already set below.{" "}
               {catalogItem.requestType === "STANDARD" ? (
                 <>
                   It&apos;s <strong>pre-approved</strong>: it goes straight
-                  to the fulfillment queue once you submit.
+                  to the fulfilment queue once you submit.
                 </>
               ) : (
                 <>
@@ -51,7 +51,7 @@ export default async function NewServiceRequestPage({
           ) : (
             <>
               Not one of the common requests? Describe what you need below.
-              Anything outside the standard catalog needs a manager&apos;s
+              Anything outside the standard catalogue needs a manager&apos;s
               sign-off first, since it isn&apos;t something IT has
               pre-approved.
             </>
@@ -100,7 +100,7 @@ export default async function NewServiceRequestPage({
         {catalogItem ? (
           <p className="text-xs text-zinc-500 dark:text-zinc-400">
             Category: <strong>{CATEGORY_LABELS[catalogItem.category]}</strong> · Typical
-            fulfillment: {catalogItem.typicalFulfillmentDays} day
+            fulfilment: {catalogItem.typicalFulfillmentDays} day
             {catalogItem.typicalFulfillmentDays === 1 ? "" : "s"}.
           </p>
         ) : (

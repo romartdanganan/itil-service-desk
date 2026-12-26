@@ -34,7 +34,7 @@ export async function createIncident(formData: FormData) {
     // The <form> below marks these fields `required`, so a normal user
     // can't hit this in practice — this check exists because the browser
     // isn't the only thing that can send a POST here. Never trust that
-    // client-side validation is the only line of defense.
+    // client-side validation is the only line of defence.
     throw new Error("Title, description, category, impact and urgency are all required.");
   }
 

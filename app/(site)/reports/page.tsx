@@ -251,7 +251,7 @@ export default async function ReportsPage() {
               value={String(pendingApprovalRequests)}
               tone={pendingApprovalRequests > 0 ? "warning" : "neutral"}
             />
-            <StatBlock label="Avg. request fulfillment" value={formatHours(avgFulfillmentHours)} />
+            <StatBlock label="Avg. request fulfilment" value={formatHours(avgFulfillmentHours)} />
             <StatBlock label="KB articles published" value={String(publishedArticleCount)} />
             <StatBlock
               label="KB drafts awaiting publish"

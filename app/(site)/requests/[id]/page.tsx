@@ -118,7 +118,7 @@ export default async function ServiceRequestDetailPage({
             </p>
             <p className="mt-1 text-emerald-800 dark:text-emerald-400">
               {serviceRequest.requestType === "STANDARD"
-                ? "This is pre-approved and already in the fulfillment queue, an agent hasn't picked it up yet."
+                ? "This is pre-approved and already in the fulfilment queue, an agent hasn't picked it up yet."
                 : "This needs a manager's sign-off before anyone can start on it."}{" "}
               Bookmark this page, or find it again later under &quot;Requests&quot;.
             </p>
@@ -171,7 +171,7 @@ export default async function ServiceRequestDetailPage({
 
           {serviceRequest.fulfillmentNotes && (
             <div className="mt-4 rounded-md bg-emerald-50 p-3 text-sm dark:bg-emerald-950/40">
-              <p className="font-medium text-emerald-900 dark:text-emerald-300">Fulfillment notes</p>
+              <p className="font-medium text-emerald-900 dark:text-emerald-300">Fulfilment notes</p>
               <p className="mt-1 text-emerald-800 dark:text-emerald-400">
                 {serviceRequest.fulfillmentNotes}
               </p>
@@ -184,7 +184,7 @@ export default async function ServiceRequestDetailPage({
             <div className="rounded-lg border border-black/10 bg-white p-4 dark:border-white/10 dark:bg-zinc-900">
               <h2 className="text-sm font-semibold text-black dark:text-zinc-50">Approve or reject</h2>
               <p className="mt-1 text-xs text-zinc-500">
-                This request isn&apos;t part of the pre-approved catalog, decide whether it goes ahead.
+                This request isn&apos;t part of the pre-approved catalogue, decide whether it goes ahead.
               </p>
               <form action={approveServiceRequest} className="mt-3 flex flex-col gap-2">
                 <input type="hidden" name="requestId" value={serviceRequest.id} />
@@ -216,7 +216,7 @@ export default async function ServiceRequestDetailPage({
 
           {(canTake || canFulfill) && (
             <div className="rounded-lg border border-black/10 bg-white p-4 dark:border-white/10 dark:bg-zinc-900">
-              <h2 className="text-sm font-semibold text-black dark:text-zinc-50">Fulfill this request</h2>
+              <h2 className="text-sm font-semibold text-black dark:text-zinc-50">Fulfil this request</h2>
               {canTake && (
                 <form action={takeServiceRequest} className="mt-3">
                   <input type="hidden" name="requestId" value={serviceRequest.id} />
@@ -233,7 +233,7 @@ export default async function ServiceRequestDetailPage({
                     name="fulfillmentNotes"
                     required
                     rows={2}
-                    placeholder="What did you do to fulfill this?"
+                    placeholder="What did you do to fulfil this?"
                     className="rounded border border-black/10 bg-white px-3 py-1.5 text-xs dark:border-white/10 dark:bg-zinc-900"
                   />
                   <button className="self-start rounded-md bg-foreground px-4 py-1.5 text-xs font-semibold text-background transition-colors hover:bg-zinc-700 dark:hover:bg-zinc-300">
@@ -331,7 +331,7 @@ export default async function ServiceRequestDetailPage({
                   <span>
                     {activity.actor.name} · {activity.type.replace("_", " ")}
                   </span>
-                  <span>{activity.createdAt.toLocaleString()}</span>
+                  <span>{activity.createdAt.toLocaleString("en-NZ")}</span>
                 </div>
                 <p className="mt-1 text-black dark:text-zinc-50">{activity.message}</p>
               </li>

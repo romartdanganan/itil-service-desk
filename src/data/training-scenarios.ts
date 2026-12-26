@@ -412,7 +412,7 @@ export const TRAINING_SCENARIOS: TrainingScenarioSeed[] = [
         text: "Grant access immediately since new hires need to get productive quickly and the request sounds reasonable.",
         isCorrect: false,
         explanation:
-          "\"Sounds reasonable\" isn't verification — this is precisely the pressure (new, in a hurry, manager conveniently unavailable) a real unauthorized-access attempt would also use. Skipping approval here isn't being helpful, it's bypassing the control that access requests exist to enforce.",
+          "\"Sounds reasonable\" isn't verification — this is precisely the pressure (new, in a hurry, manager conveniently unavailable) a real unauthorised-access attempt would also use. Skipping approval here isn't being helpful, it's bypassing the control that access requests exist to enforce.",
       },
       {
         text: "Tell the caller access requests aren't something IT handles at all.",
@@ -428,7 +428,7 @@ export const TRAINING_SCENARIOS: TrainingScenarioSeed[] = [
       },
     ],
     resolutionSteps:
-      "Sent the standard access-request confirmation to the requester's manager (Priya Shah) rather than granting on the caller's word alone. She approved it within the hour once out of meetings. Access was granted the same day — barely slower than granting it immediately, but through the process that actually exists to prevent unauthorized access.",
+      "Sent the standard access-request confirmation to the requester's manager (Priya Shah) rather than granting on the caller's word alone. She approved it within the hour once out of meetings. Access was granted the same day — barely slower than granting it immediately, but through the process that actually exists to prevent unauthorised access.",
     writtenPrompt:
       "Write what you'd say to the new hire to explain why you can't just grant access right away, and what happens next, without making them feel distrusted on their first week.",
   },
@@ -444,7 +444,7 @@ export const TRAINING_SCENARIOS: TrainingScenarioSeed[] = [
     question: "What's your first diagnostic step?",
     choices: [
       {
-        text: "Use the account's backup/recovery codes or an identity-verified manual re-enrollment process — not disabling two-factor authentication.",
+        text: "Use the account's backup/recovery codes or an identity-verified manual re-enrolment process — not disabling two-factor authentication.",
         isCorrect: true,
         explanation:
           "Correct — losing the authenticator (a lost/replaced phone) is exactly what backup codes and recovery procedures exist for. Turning off two-factor entirely to solve one login is fixing a temporary inconvenience by permanently removing the account's actual security, which is a wildly disproportionate trade.",
@@ -747,7 +747,7 @@ export const TRAINING_SCENARIOS: TrainingScenarioSeed[] = [
         text: "Check whether screen recording/sharing permission was granted to the app in the OS privacy settings, a common cause of a suddenly-greyed-out share button.",
         isCorrect: true,
         explanation:
-          "\"Worked yesterday, suddenly doesn't\" plus an already-tried app restart points away from the app itself and toward an OS-level permission that may have been reset, common after an OS update, not something a second app restart would fix.",
+          "\"Worked yesterday, suddenly doesn't\" plus an already-tried app restart points away from the app itself and towards an OS-level permission that may have been reset, common after an OS update, not something a second app restart would fix.",
       },
       {
         text: "Tell them to restart the app again.",
@@ -774,7 +774,7 @@ export const TRAINING_SCENARIOS: TrainingScenarioSeed[] = [
       "Write your chat reply. They're mid-meeting, keep it to the exact steps, no extra explanation they don't have time to read right now.",
   },
   {
-    title: "Chat: Quick favor, just turn off MFA for today",
+    title: "Chat: Quick favour, just turn off MFA for today",
     category: "ACCOUNT",
     difficulty: "ADVANCED",
     channel: "CHAT",
